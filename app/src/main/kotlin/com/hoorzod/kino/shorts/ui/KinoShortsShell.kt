@@ -88,6 +88,7 @@ fun KinoShortsShell() {
 
     var selectedTab by rememberSaveable { mutableStateOf(KinoShortsTab.Home) }
     var playerPath by rememberSaveable { mutableStateOf<String?>(null) }
+    var playerRestrictedPaths by remember { mutableStateOf<List<String>?>(null) }
 
     val navBarInset = WindowInsets.navigationBars
         .asPaddingValues()
@@ -125,7 +126,10 @@ fun KinoShortsShell() {
                             likedPaths = likedPaths,
                             dislikedPaths = dislikedPaths,
                             collections = collections,
-                            onVideoClick = { playerPath = it },
+                            onVideoClick = { path, paths ->
+                                playerPath = path
+                                playerRestrictedPaths = paths
+                            },
                         )
 
                         KinoShortsTab.Home -> KinoShortsHome(
@@ -136,7 +140,10 @@ fun KinoShortsShell() {
                         KinoShortsTab.Collection -> KinoCollectionsContent(
                             repository = repository,
                             collections = collections,
-                            onVideoClick = { playerPath = it },
+                            onVideoClick = { path, paths ->
+                                playerPath = path
+                                playerRestrictedPaths = paths
+                            },
                         )
                     }
                 }
@@ -150,7 +157,10 @@ fun KinoShortsShell() {
                 // tapped video via initialVideoPath.
                 playerPath?.let { path ->
                     Box(modifier = Modifier.fillMaxSize()) {
-                        ShortsScreen(initialVideoPath = path).Content()
+                        ShortsScreen(
+                            initialVideoPath = path,
+                            restrictedPaths = playerRestrictedPaths,
+                        ).Content()
                     }
                 }
 
@@ -159,6 +169,7 @@ fun KinoShortsShell() {
                     onTabSelected = { tab ->
                         selectedTab = tab
                         playerPath = null
+                        playerRestrictedPaths = null
                     },
                     barHeight = barHeight,
                     navBarInset = navBarInset,

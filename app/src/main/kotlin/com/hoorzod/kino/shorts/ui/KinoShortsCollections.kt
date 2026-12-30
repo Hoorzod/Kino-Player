@@ -59,7 +59,7 @@ import xyz.mpv.rex.ui.icons.RexIcon
 internal fun KinoCollectionsContent(
     repository: KinoShortsRepository,
     collections: List<KinoCollection>,
-    onVideoClick: (String) -> Unit,
+    onVideoClick: (String, List<String>) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val scope = rememberCoroutineScope()
@@ -278,7 +278,7 @@ private fun KinoCollectionDetail(
     repository: KinoShortsRepository,
     collection: KinoCollection,
     onBack: () -> Unit,
-    onVideoClick: (String) -> Unit,
+    onVideoClick: (String, List<String>) -> Unit,
 ) {
     val scope = rememberCoroutineScope()
     val items by remember(collection.id) { repository.collectionItems(collection.id) }
@@ -324,9 +324,10 @@ private fun KinoCollectionDetail(
                 subtitle = "Save a short into this collection and it will show up here.",
             )
         } else {
+            val paths = items.map { it.path }
             KinoVideoGrid(
-                paths = items.map { it.path },
-                onVideoClick = onVideoClick,
+                paths = paths,
+                onVideoClick = { path -> onVideoClick(path, paths) },
                 onVideoLongClick = { path -> removeTarget = path },
             )
         }

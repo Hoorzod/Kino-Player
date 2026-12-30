@@ -47,7 +47,7 @@ internal fun KinoShortsProfile(
     likedPaths: Set<String>,
     dislikedPaths: Set<String>,
     collections: List<KinoCollection>,
-    onVideoClick: (String) -> Unit,
+    onVideoClick: (String, List<String>) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var selectedTab by rememberSaveable { mutableStateOf(KinoProfileTab.Liked) }
@@ -77,9 +77,10 @@ internal fun KinoShortsProfile(
                         subtitle = "Shorts you like will show up here.",
                     )
                 } else {
+                    val paths = likedPaths.sorted()
                     KinoVideoGrid(
-                        paths = likedPaths.sorted(),
-                        onVideoClick = onVideoClick,
+                        paths = paths,
+                        onVideoClick = { path -> onVideoClick(path, paths) },
                     )
                 }
 
@@ -89,9 +90,10 @@ internal fun KinoShortsProfile(
                         subtitle = "Shorts you dislike will show up here.",
                     )
                 } else {
+                    val paths = dislikedPaths.sorted()
                     KinoVideoGrid(
-                        paths = dislikedPaths.sorted(),
-                        onVideoClick = onVideoClick,
+                        paths = paths,
+                        onVideoClick = { path -> onVideoClick(path, paths) },
                     )
                 }
 

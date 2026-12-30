@@ -164,7 +164,8 @@ import kotlin.math.abs
 @Serializable
 data class ShortsScreen(
     val initialVideoPath: String? = null,
-    val blockedOnly: Boolean = false
+    val blockedOnly: Boolean = false,
+    val restrictedPaths: List<String>? = null,
 ) : Screen {
 
     @Composable
@@ -214,7 +215,7 @@ data class ShortsScreen(
             }
             miniPlayerStateManager.clearState()
             PlayerActivity.finishBackgroundInstance()
-            viewModel.loadShorts(initialVideoPath, blockedOnly)
+            viewModel.loadShorts(initialVideoPath, blockedOnly, restrictedPaths = restrictedPaths)
         }
 
         // Shorts always renders on black, whatever the user's app theme. The ambient
@@ -505,7 +506,7 @@ data class ShortsScreen(
                         },
                         onReshuffle = {
                             coroutineScope.launch {
-                                viewModel.loadShorts(forceRefresh = true)
+                                viewModel.loadShorts(forceRefresh = true, restrictedPaths = restrictedPaths)
                                 pagerState.scrollToPage(0)
                             }
                         }

@@ -2,6 +2,7 @@ package xyz.mpv.rex.ui.browser.shorts
 
 import android.app.Application
 import android.graphics.Bitmap
+import com.hoorzod.kino.shorts.ui.kinoVideoFromPath
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -63,10 +64,21 @@ class ShortsViewModel(
     val currentSpeed: StateFlow<Double> = _currentSpeed.asStateFlow()
 
     private var currentLoadedBlockedOnly: Boolean? = null
+    private var currentRestrictedPaths: Set<String>? = null
     private var loadJob: Job? = null
 
-    fun loadShorts(initialVideoPath: String? = null, blockedOnly: Boolean = false, forceRefresh: Boolean = false) {
-        if (!forceRefresh && _shorts.value.isNotEmpty() && currentLoadedBlockedOnly == blockedOnly && initialVideoPath == null) {
+    fun loadShorts(
+        initialVideoPath: String? = null,
+        blockedOnly: Boolean = false,
+        forceRefresh: Boolean = false,
+        restrictedPaths: List<String>? = null,
+    ) {
+        val restrictedSet = restrictedPaths?.toSet()
+        if (!forceRefresh && _shorts.value.isNotEmpty() &&
+            currentLoadedBlockedOnly == blockedOnly &&
+            currentRestrictedPaths == restrictedSet &&
+            initialVideoPath == null
+        ) {
             return
         }
 
@@ -74,6 +86,7 @@ class ShortsViewModel(
         loadJob = viewModelScope.launch {
             _isLoading.value = true
             currentLoadedBlockedOnly = blockedOnly
+            currentRestrictedPaths = restrictedSet
             _shorts.value = emptyList()
             _totalShortsCount.value = 0
             pendingInitialVideo = null
@@ -89,6 +102,20 @@ class ShortsViewModel(
                     val blockedShorts = loadBlockedShorts()
                     _totalShortsCount.value = blockedShorts.size
                     _shorts.value = blockedShorts
+                    return@launch
+                }
+
+                if (restrictedSet != null) {
+                    val restrictedVideos = loadRestrictedShorts(restrictedSet)
+                    val ordered = if (initialVideoPath != null) {
+                        val initial = restrictedVideos.firstOrNull { it.path == initialVideoPath }
+                        if (initial != null) listOf(initial) + restrictedVideos.filterNot { it.path == initialVideoPath }
+                        else restrictedVideos
+                    } else {
+                        restrictedVideos
+                    }
+                    _shorts.value = ordered
+                    _totalShortsCount.value = ordered.size
                     return@launch
                 }
 
@@ -148,6 +175,39 @@ class ShortsViewModel(
         val loved = videos.filter { lovedPaths.value.contains(it.path) }.shuffled().toMutableList()
         val others = videos.filter { !lovedPaths.value.contains(it.path) }.shuffled().toMutableList()
         return buildElasticFeed(loved, others)
+    }
+
+    /**
+     * Builds a feed from an explicit set of paths. This bypasses the selected
+     * source-folder filter so Liked, Disliked and Collection grids always
+     * play exactly the set the user opened.
+     */
+    private suspend fun loadRestrictedShorts(paths: Set<String>): List<Video> {
+        val videos = paths.mapNotNull { path ->
+            val file = java.io.File(path)
+            if (file.isFile) runCatching { kinoVideoFromPath(path) }.getOrNull() else null
+        }
+        val fileTriples = videos.map { video ->
+            Triple(java.io.File(video.path), video.uri, video.displayName)
+        }
+        val metadataMap = metadataCache.getOrExtractMetadataBatch(fileTriples)
+        return videos.map { video ->
+            val metadata = metadataMap[video.path]
+            if (metadata != null) {
+                video.copy(
+                    duration = metadata.durationMs,
+                    durationFormatted = MediaFormatter.formatDuration(metadata.durationMs),
+                    width = metadata.width,
+                    height = metadata.height,
+                    fps = metadata.fps,
+                    resolution = MediaFormatter.formatResolutionWithFps(metadata.width, metadata.height, metadata.fps),
+                    hasEmbeddedSubtitles = metadata.hasEmbeddedSubtitles,
+                    subtitleCodec = metadata.subtitleCodec,
+                )
+            } else {
+                video
+            }
+        }
     }
 
     /** Blocked-only feed; inherently a full scan, so it stays a single pass. */
