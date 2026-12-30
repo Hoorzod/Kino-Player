@@ -23,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -134,7 +135,10 @@ fun KinoShortsShell() {
 
                         KinoShortsTab.Home -> KinoShortsHome(
                             viewModel = homeViewModel,
-                            onVideoClick = { playerPath = it },
+                            onVideoClick = {
+                                playerPath = it
+                                playerRestrictedPaths = null
+                            },
                         )
 
                         KinoShortsTab.Collection -> KinoCollectionsContent(
@@ -151,16 +155,16 @@ fun KinoShortsShell() {
                 // Player overlay: full area; ShortsScreen insets its pages
                 // and progress bar by LocalNavigationBarHeight (= barHeight
                 // above), so video/progress sit flush above the shell bar.
-                // Phase 3 hook: restricted feed (liked/collection-only)
-                // needs a ShortsViewModel filter parameter upstream; for
-                // now the feed is the normal discovery feed pinned to the
-                // tapped video via initialVideoPath.
+                // Profile and collection entries carry their exact path set;
+                // Home entries use the normal discovered feed.
                 playerPath?.let { path ->
-                    Box(modifier = Modifier.fillMaxSize()) {
-                        ShortsScreen(
-                            initialVideoPath = path,
-                            restrictedPaths = playerRestrictedPaths,
-                        ).Content()
+                    key(path, playerRestrictedPaths) {
+                        Box(modifier = Modifier.fillMaxSize()) {
+                            ShortsScreen(
+                                initialVideoPath = path,
+                                restrictedPaths = playerRestrictedPaths,
+                            ).Content()
+                        }
                     }
                 }
 
