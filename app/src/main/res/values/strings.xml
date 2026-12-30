@@ -3238,4 +3238,17 @@
     <string name="shorts_pull_down_to_lock_speed">Pull down to lock %s speed</string>
     <!-- Shorts player hint while holding when speed is locked. %s is the speed, e.g. 2x. -->
     <string name="shorts_pull_down_to_unlock_speed">Pull down to unlock %s speed</string>
+
+    <!-- Kino Shorts player actions -->
+    <string name="kino_shorts_like">Like</string>
+    <string name="kino_shorts_dislike">Dislike</string>
+    <string name="kino_shorts_save">Save</string>
+    <string name="kino_shorts_block">Block this short</string>
+    <string name="kino_shorts_unblock">Unblock this short</string>
+    <string name="kino_shorts_save_to_collection">Save to collection</string>
+    <string name="kino_shorts_new_collection">New collection</string>
+    <string name="kino_shorts_create">Create</string>
+    <string name="kino_shorts_already_saved">Already in this collection</string>
+    <string name="kino_shorts_saved">Saved to collection</string>
+
 </resources>

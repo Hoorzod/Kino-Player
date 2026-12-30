@@ -49,6 +49,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Block
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.BookmarkBorder
+import androidx.compose.material.icons.filled.ThumbDown
+import androidx.compose.material.icons.filled.ThumbDownOffAlt
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Replay
@@ -142,6 +146,8 @@ import xyz.mpv.rex.preferences.preference.collectAsState
 import xyz.mpv.rex.preferences.BrowserPreferences
 import xyz.mpv.rex.ui.player.controls.components.glassSurface
 import xyz.mpv.rex.utils.media.MediaUtils
+import com.hoorzod.kino.shorts.data.KinoCollection
+import com.hoorzod.kino.shorts.data.KinoShortsRepository
 import xyz.mpv.rex.ui.browser.miniplayer.MiniPlayerStateManager
 import xyz.mpv.rex.ui.motion.RexPress
 import xyz.mpv.rex.ui.player.HeadlessPlaybackController
@@ -164,6 +170,9 @@ data class ShortsScreen(
     @Composable
     override fun Content() {
         val context = LocalContext.current
+        val kinoRepository = koinInject<KinoShortsRepository>()
+        val kinoCollections by kinoRepository.collections.collectAsState(initial = emptyList())
+        val dislikedPaths by kinoRepository.dislikedPaths.collectAsState(initial = emptySet())
         val backstack = LocalBackStack.current
         val miniPlayerStateManager = koinInject<MiniPlayerStateManager>()
         val headlessPlaybackController = koinInject<HeadlessPlaybackController>()
@@ -425,6 +434,9 @@ data class ShortsScreen(
                         pagerState = pagerState,
                         lovedPaths = lovedPaths,
                         blockedPaths = blockedPaths,
+                        dislikedPaths = dislikedPaths,
+                        kinoRepository = kinoRepository,
+                        kinoCollections = kinoCollections,
                         isPlayerReady = isPlayerReady,
                         currentSpeed = currentSpeed,
                         playingPageIndex = playingPageIndex,
@@ -484,7 +496,7 @@ data class ShortsScreen(
                             isManuallyPaused = nextPause
                         },
                         viewModel = viewModel,
-                        onLove = { viewModel.toggleLove(it) },
+                        onLove = { video -> coroutineScope.launch { kinoRepository.toggleLike(video.path) } },
                         onBlock = { viewModel.toggleBlock(it) },
                         onRestart = {
                             coroutineScope.launch {
@@ -727,6 +739,9 @@ private fun ShortsPager(
     pagerState: PagerState,
     lovedPaths: Set<String>,
     blockedPaths: Set<String>,
+    dislikedPaths: Set<String>,
+    kinoRepository: KinoShortsRepository,
+    kinoCollections: List<KinoCollection>,
     isPlayerReady: Boolean,
     currentSpeed: Double,
     playingPageIndex: Int,
@@ -766,6 +781,9 @@ private fun ShortsPager(
                 isPlayerReady = isPlayerReady,
                 isLoved = lovedPaths.contains(video.path),
                 isBlocked = blockedPaths.contains(video.path),
+                isDisliked = dislikedPaths.contains(video.path),
+                kinoRepository = kinoRepository,
+                kinoCollections = kinoCollections,
                 currentSpeed = currentSpeed,
                 playbackProgress = playbackProgress,
                 playbackPaused = playbackPaused,
@@ -801,6 +819,9 @@ private fun ShortPageItem(
     isPlayerReady: Boolean,
     isLoved: Boolean,
     isBlocked: Boolean,
+    isDisliked: Boolean,
+    kinoRepository: KinoShortsRepository,
+    kinoCollections: List<KinoCollection>,
     currentSpeed: Double,
     playbackProgress: Float,
     playbackPaused: Boolean,
@@ -825,6 +846,10 @@ private fun ShortPageItem(
     var thumbnail by remember { mutableStateOf<Bitmap?>(null) }
     var showInfo by remember { mutableStateOf(false) }
     var showMore by remember { mutableStateOf(false) }
+    var showSaveSheet by remember { mutableStateOf(false) }
+    val savedCollectionIds by remember(video.path) {
+        kinoRepository.collectionsContaining(video.path)
+    }.collectAsState(initial = emptySet())
     var showDeleteConfirmation by remember { mutableStateOf(false) }
 
     val playerPreferences = koinInject<PlayerPreferences>()
@@ -1364,10 +1389,12 @@ private fun ShortPageItem(
                     .align(Alignment.BottomEnd)
                     .padding(bottom = 16.dp, end = 16.dp),
                 isLoved = isLoved,
-                isBlocked = isBlocked,
+                isDisliked = isDisliked,
+                isSaved = savedCollectionIds.isNotEmpty(),
                 isFreeModeEnabled = isFreeModeEnabled,
                 onLove = onLove,
-                onBlock = onBlock,
+                onDislike = { coroutineScope.launch { kinoRepository.toggleDislike(video.path) } },
+                onSave = { showSaveSheet = true },
                 onFreeModeToggle = onFreeModeToggle,
                 onMore = { showMore = true },
                 loveJellyTrigger = loveJellyTrigger
@@ -1412,6 +1439,15 @@ private fun ShortPageItem(
             }
         }
 
+        if (showSaveSheet) {
+            KinoSaveToCollectionSheet(
+                repository = kinoRepository,
+                collections = kinoCollections,
+                videoPath = video.path,
+                onDismiss = { showSaveSheet = false },
+            )
+        }
+
         if (showMore) {
             val isAutoSwipeEnabled by viewModel.autoSwipe.collectAsState()
             val context = LocalContext.current
@@ -1434,6 +1470,11 @@ private fun ShortPageItem(
                 onDeleteShort = {
                     showMore = false
                     showDeleteConfirmation = true
+                },
+                isBlocked = isBlocked,
+                onToggleBlock = {
+                    showMore = false
+                    onBlock()
                 }
             )
         }
@@ -1630,7 +1671,9 @@ private fun MoreActionsSheet(
     onShare: () -> Unit,
     onShowBlocked: () -> Unit,
     onShowInfo: () -> Unit,
-    onDeleteShort: () -> Unit
+    onDeleteShort: () -> Unit,
+    isBlocked: Boolean,
+    onToggleBlock: () -> Unit
 ) {
     val playerPreferences = koinInject<PlayerPreferences>()
     val holdForMultipleSpeed by playerPreferences.holdForMultipleSpeed.collectAsState()
@@ -1737,6 +1780,12 @@ private fun MoreActionsSheet(
             )
 
             ShortsSheetActionItem(
+                icon = Icons.Default.Block,
+                label = if (isBlocked) stringResource(R.string.kino_shorts_unblock) else stringResource(R.string.kino_shorts_block),
+                onClick = onToggleBlock
+            )
+
+            ShortsSheetActionItem(
                 icon = Icons.Default.Delete,
                 label = stringResource(R.string.delete_short),
                 supportingText = stringResource(R.string.delete_short_desc),
@@ -1752,10 +1801,12 @@ private fun MoreActionsSheet(
 private fun ActionColumn(
     modifier: Modifier = Modifier,
     isLoved: Boolean,
-    isBlocked: Boolean,
+    isDisliked: Boolean,
+    isSaved: Boolean,
     isFreeModeEnabled: Boolean,
     onLove: () -> Unit,
-    onBlock: () -> Unit,
+    onDislike: () -> Unit,
+    onSave: () -> Unit,
     onFreeModeToggle: () -> Unit,
     onMore: () -> Unit,
     loveJellyTrigger: Int = 0
@@ -1778,27 +1829,38 @@ private fun ActionColumn(
             Box(modifier = Modifier.alpha(0.8f)) {
                 ActionButton(
                     icon = if (isLoved) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
-                    label = if (isLoved) stringResource(R.string.shorts_action_loved) else stringResource(R.string.shorts_action_love),
-                    iconColor = if (isLoved) Color.Red else Color.White,
+                    label = stringResource(R.string.kino_shorts_like),
+                    iconColor = if (isLoved) MaterialTheme.colorScheme.primary else Color.White,
+                    showLabel = false,
                     jellyOnTrigger = true,
                     externalJellyTrigger = loveJellyTrigger,
                     onClick = onLove
                 )
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(10.dp))
 
             ActionButton(
-                icon = Icons.Filled.Block,
-                label = if (isBlocked) stringResource(R.string.shorts_action_blocked) else stringResource(R.string.shorts_action_block),
-                iconColor = if (isBlocked) Color.Red else Color.White,
-                jellyOnTrigger = true,
-                onClick = onBlock
+                icon = if (isDisliked) Icons.Filled.ThumbDown else Icons.Filled.ThumbDownOffAlt,
+                label = stringResource(R.string.kino_shorts_dislike),
+                iconColor = if (isDisliked) MaterialTheme.colorScheme.primary else Color.White,
+                showLabel = false,
+                onClick = onDislike
             )
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(10.dp))
 
-            ActionButton(icon = Icons.Filled.MoreVert, label = stringResource(R.string.shorts_action_more), onClick = onMore)
+            ActionButton(
+                icon = if (isSaved) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
+                label = stringResource(R.string.kino_shorts_save),
+                iconColor = if (isSaved) MaterialTheme.colorScheme.primary else Color.White,
+                showLabel = false,
+                onClick = onSave
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            ActionButton(icon = Icons.Filled.MoreVert, label = stringResource(R.string.shorts_action_more), showLabel = false, onClick = onMore)
         }
     }
 }
@@ -1811,6 +1873,7 @@ private fun ActionButton(
     iconColor: Color = Color.White,
     jellyOnTrigger: Boolean = false,
     externalJellyTrigger: Int = 0,
+    showLabel: Boolean = true,
     onClick: () -> Unit
 ) {
     val browserPreferences = koinInject<BrowserPreferences>()
@@ -1900,14 +1963,16 @@ private fun ActionButton(
                 )
             }
         }
-        Spacer(modifier = Modifier.height(4.dp))
-        Text(
-            text = label,
-            color = Color.White.copy(alpha = 0.9f),
-            fontSize = 11.sp,
-            fontWeight = FontWeight.Medium,
-            style = textWithSoftShadow
-        )
+        if (showLabel) {
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = label,
+                color = Color.White.copy(alpha = 0.9f),
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Medium,
+                style = textWithSoftShadow
+            )
+        }
     }
 }
 
