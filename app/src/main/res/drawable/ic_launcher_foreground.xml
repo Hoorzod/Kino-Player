@@ -11,9 +11,6 @@
         android:translateX="120.12"
         android:translateY="95.12">
         <path
-            android:fillColor="#F4C542"
-            android:pathData="M215,135 L245,55 L275,127 L355,95 L365,175 L450,170 L385,235 L215,135 Z" />
-        <path
             android:strokeColor="#ffffff"
             android:strokeWidth="50"
             android:strokeLineJoin="round"

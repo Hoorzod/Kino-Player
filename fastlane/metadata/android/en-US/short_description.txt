@@ -1,1 +1,1 @@
-A powerful media player built on mpv with an improved user interface
+A powerful media player built on libmpv, with a Shorts-first feed experience.

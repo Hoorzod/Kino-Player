@@ -12,7 +12,7 @@
             <path
                 android:name="path"
                 android:pathData="M 125.078 81.581 L 138.281 49.362 L 150.408 78.778 L 184.331 66.391 L 187.977 98.904 L 223.816 97.501 L 195.977 123.38 L 125.078 81.581 Z"
-                android:fillColor="#f4c542"
+                android:fillColor="#00000000"
                 android:strokeWidth="1" />
             <path
                 android:name="path_1"

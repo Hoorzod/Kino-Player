@@ -40,5 +40,5 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "mpvEx"
+rootProject.name = "KinoPlayer"
 include(":app")

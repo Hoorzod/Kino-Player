@@ -1152,18 +1152,18 @@
     <string name="allow_access">允許存取</string>
     <string name="why_do_i_see_this">為什麼會看到這個畫面？</string>
     <string name="why_this_permission_is_needed">為什麼需要此權限</string>
-    <string name="permission_explanation_playstore_intro">mpvRex 需要存取您的影片檔案，才能提供媒體播放程式的核心功能。</string>
+    <string name="permission_explanation_playstore_intro">Kino Player 需要存取您的影片檔案，才能提供媒體播放程式的核心功能。</string>
     <string name="permission_used_exclusively_for">此權限僅用於：</string>
     <string name="permission_usage_bullet_list">• 探索並顯示您的影片檔案\n• 播放媒體內容\n• 載入字幕檔案</string>
-    <string name="permission_explanation_standard_intro">mpvRex 一向需要儲存空間存取權限，因為這對於搜尋裝置上的所有媒體與字幕檔案 (包括系統不支援的格式) 至關重要。</string>
+    <string name="permission_explanation_standard_intro">Kino Player 一向需要儲存空間存取權限，因為這對於搜尋裝置上的所有媒體與字幕檔案 (包括系統不支援的格式) 至關重要。</string>
     <string name="permission_security_policy_change">然而，由於安全性政策變更，專為 Android 11 及以上版本建置的應用程式現在需要額外權限才能繼續存取相同檔案。</string>
     <string name="permission_privacy_assurance_standard">請放心，此權限僅用於自動探索裝置上的媒體與字幕檔案，絕不會以任何方式存取其他應用程式儲存的私人資料檔案。</string>
-    <string name="opensource_github_notice">mpvRex 是開放原始碼專案。您可以造訪我們的 GitHub 存放庫檢視原始碼，並驗證權限的實際用途：</string>
+    <string name="opensource_github_notice">Kino Player 是開放原始碼專案。您可以造訪我們的 GitHub 存放庫檢視原始碼，並驗證權限的實際用途：</string>
     <string name="privacy_assurance_final">請安心使用，您的隱私是我們的首要考量。我們既不會將您的檔案用於其他用途，也不會將其傳輸或儲存至我們的伺服器，所有檔案皆安全地保留在您的裝置上。</string>
-    <string name="permission_required_photos_videos">mpvRex 需要「相片和影片」權限，才能存取並播放儲存在您裝置上的影片檔案。</string>
-    <string name="permission_required_storage">mpvRex 需要「儲存空間」權限，才能存取並播放儲存在您裝置上的媒體檔案。</string>
-    <string name="permission_required_all_files">由於 Android 11 及後續版本的安全性政策變更，mpvRex 需要「所有檔案存取權」權限，才能探索裝置上的媒體與字幕。</string>
-    <string name="permission_settings_unavailable">無法開啟此裝置的系統設定。請手動前往「設定 → 應用程式」，為 REX Player 授予「所有檔案存取權」。</string>
+    <string name="permission_required_photos_videos">Kino Player 需要「相片和影片」權限，才能存取並播放儲存在您裝置上的影片檔案。</string>
+    <string name="permission_required_storage">Kino Player 需要「儲存空間」權限，才能存取並播放儲存在您裝置上的媒體檔案。</string>
+    <string name="permission_required_all_files">由於 Android 11 及後續版本的安全性政策變更，Kino Player 需要「所有檔案存取權」權限，才能探索裝置上的媒體與字幕。</string>
+    <string name="permission_settings_unavailable">無法開啟此裝置的系統設定。請手動前往「設定 → 應用程式」，為 Kino Player 授予「所有檔案存取權」。</string>
     <string name="permission_explanation_tiramisu_plus">在 Android 13 及以上版本中，此權限允許應用程式從裝置儲存空間 (包括 Downloads、Movies 與 DCIM 資料夾) 讀取影片檔案。</string>
     <string name="permission_explanation_pre_tiramisu">此權限允許應用程式從裝置儲存空間讀取媒體檔案，以播放影片與音訊。</string>
 
@@ -1473,12 +1473,12 @@
     <string name="system_default">系統預設</string>
     <string name="pref_appearance_language_title">應用程式語言</string>
     <string name="pref_appearance_language_summary">變更應用程式的顯示語言</string>
-    <string name="welcome_title">歡迎使用 mpvRex</string>
+    <string name="welcome_title">歡迎使用 Kino Player</string>
     <string name="welcome_subtitle">現代化、強大且可高度自訂的媒體播放程式。</string>
     <string name="welcome_language_section_title">偏好語言</string>
     <string name="welcome_language_section_desc">選擇您的顯示語言</string>
     <string name="storage_access_granted">已授予儲存空間存取權限</string>
-    <string name="storage_access_granted_desc">已取得權限。mpvRex 已準備好探索並播放您的媒體。</string>
+    <string name="storage_access_granted_desc">已取得權限。Kino Player 已準備好探索並播放您的媒體。</string>
     <string name="welcome_grant_permission">授予權限</string>
     <string name="welcome_get_started">開始使用</string>
     <string name="welcome_skip_permission">不使用儲存空間存取權限並繼續</string>
@@ -1573,7 +1573,7 @@
     <string name="web_share_require_token_enabled_desc">需要 ?t= 權杖才能檢視檔案</string>
     <string name="web_share_require_token_disabled_desc">開放存取 (快速方便)</string>
     <string name="web_share_received_title">已接收 (%1$d)</string>
-    <string name="web_share_received_path">Download/REX Player</string>
+    <string name="web_share_received_path">Download/Kino Player</string>
     <string name="web_share_copy_link">複製連結</string>
     <string name="web_share_link_copied">連結已複製到剪貼簿</string>
     <string name="web_share_no_network">請開啟熱點或連線至 Wi-Fi 以進行分享</string>

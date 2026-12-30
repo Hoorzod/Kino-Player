@@ -81,7 +81,7 @@ class UpdateManager(
     private val prefs by lazy { context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE) }
 
     companion object {
-        const val RELEASE_API_URL = "https://api.github.com/repos/mpvRex/REX-Player/releases/latest"
+        const val RELEASE_API_URL = "https://api.github.com/repos/Hoorzod/Kino-Player/releases/latest"
 
         /** Minimum gap between two automatic (non-manual) server checks. */
         const val AUTO_CHECK_INTERVAL_MS = 60L * 60L * 1000L
@@ -114,7 +114,7 @@ class UpdateManager(
             .addInterceptor { chain ->
                 chain.proceed(
                     chain.request().newBuilder()
-                        .header("User-Agent", "mpvRex/${BuildConfig.VERSION_NAME}")
+                        .header("User-Agent", "KinoPlayer/${BuildConfig.VERSION_NAME}")
                         .build()
                 )
             }
@@ -184,16 +184,14 @@ class UpdateManager(
             "github.com",
             "api.github.com",
             "objects.githubusercontent.com",
-            "mpvrex.github.io",
-        )
+                    )
 
         /** Path prefixes allowed per trusted host; anything else is rejected. */
         private val TRUSTED_RELEASE_PATHS = mapOf(
-            "github.com" to listOf("/mpvRex/REX-Player/", "/mpvRex/REX-Ytdlp/"),
-            "api.github.com" to listOf("/repos/mpvRex/REX-Player/", "/repos/mpvRex/REX-Ytdlp/"),
+            "github.com" to listOf("/Hoorzod/Kino-Player/", "/mpvRex/REX-Ytdlp/"),
+            "api.github.com" to listOf("/repos/Hoorzod/Kino-Player/", "/repos/mpvRex/REX-Ytdlp/"),
             "objects.githubusercontent.com" to listOf("/"),
-            "mpvrex.github.io" to listOf("/REX-Player/"),
-        )
+                    )
 
         /**
          * True if [url] is an https URL on a trusted release host, under an allowed

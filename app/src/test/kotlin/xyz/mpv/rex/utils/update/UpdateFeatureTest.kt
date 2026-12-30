@@ -104,7 +104,7 @@ class UpdateFeatureTest {
               "name": "REX Player 5.3.0",
               "body": "Release notes",
               "published_at": "2026-10-01 09:00 UTC",
-              "html_url": "https://github.com/mpvRex/REX-Player/releases/tag/v5.3.0",
+              "html_url": "https://github.com/Hoorzod/Kino-Player/releases/tag/v5.3.0",
               "assets": []
             }
         """.trimIndent()
@@ -251,8 +251,8 @@ internal class FakePrefs : SharedPreferences {
 
     @Test
     fun isTrustedReleaseUrl_acceptsExpectedReleaseHosts() {
-        assertTrue(UpdateManager.isTrustedReleaseUrl("https://github.com/mpvRex/REX-Player/releases/latest"))
-        assertTrue(UpdateManager.isTrustedReleaseUrl("https://api.github.com/repos/mpvRex/REX-Player/releases/latest"))
+        assertTrue(UpdateManager.isTrustedReleaseUrl("https://github.com/Hoorzod/Kino-Player/releases/latest"))
+        assertTrue(UpdateManager.isTrustedReleaseUrl("https://api.github.com/repos/Hoorzod/Kino-Player/releases/latest"))
         assertTrue(UpdateManager.isTrustedReleaseUrl("https://mpvrex.github.io/REX-Player/version.json"))
         assertTrue(UpdateManager.isTrustedReleaseUrl("https://objects.githubusercontent.com/x/y.apk"))
     }
@@ -260,16 +260,16 @@ internal class FakePrefs : SharedPreferences {
     @Test
     fun isTrustedReleaseUrl_rejectsLookalikesAndDowngrades() {
         // wrong scheme
-        assertFalse(UpdateManager.isTrustedReleaseUrl("http://github.com/mpvRex/REX-Player/releases"))
+        assertFalse(UpdateManager.isTrustedReleaseUrl("http://github.com/Hoorzod/Kino-Player/releases"))
         // wrong host
-        assertFalse(UpdateManager.isTrustedReleaseUrl("https://evil.example/mpvRex/REX-Player/x.apk"))
+        assertFalse(UpdateManager.isTrustedReleaseUrl("https://evil.example/Hoorzod/Kino-Player/x.apk"))
         // suffix / prefix host spoofing
-        assertFalse(UpdateManager.isTrustedReleaseUrl("https://github.com.evil.example/mpvRex/REX-Player/x.apk"))
-        assertFalse(UpdateManager.isTrustedReleaseUrl("https://notgithub.com/mpvRex/REX-Player/x.apk"))
+        assertFalse(UpdateManager.isTrustedReleaseUrl("https://github.com.evil.example/Hoorzod/Kino-Player/x.apk"))
+        assertFalse(UpdateManager.isTrustedReleaseUrl("https://notgithub.com/Hoorzod/Kino-Player/x.apk"))
         // userinfo trick: real host is evil.example
-        assertFalse(UpdateManager.isTrustedReleaseUrl("https://github.com@evil.example/mpvRex/REX-Player/x.apk"))
+        assertFalse(UpdateManager.isTrustedReleaseUrl("https://github.com@evil.example/Hoorzod/Kino-Player/x.apk"))
         // non-default port
-        assertFalse(UpdateManager.isTrustedReleaseUrl("https://github.com:8443/mpvRex/REX-Player/x.apk"))
+        assertFalse(UpdateManager.isTrustedReleaseUrl("https://github.com:8443/Hoorzod/Kino-Player/x.apk"))
         // trusted host, untrusted path
         assertFalse(UpdateManager.isTrustedReleaseUrl("https://github.com/someoneelse/other/x.apk"))
         assertFalse(UpdateManager.isTrustedReleaseUrl("https://mpvrex.github.io/Other/x.apk"))
@@ -287,9 +287,9 @@ internal class FakePrefs : SharedPreferences {
             body = "b",
             publishedAt = "",
             assets = listOf(
-                Asset("https://github.com/mpvRex/REX-Player/releases/download/v5.5.1/app.apk", "app.apk", 1L),
+                Asset("https://github.com/Hoorzod/Kino-Player/releases/download/v5.5.1/app.apk", "app.apk", 1L),
                 Asset("https://evil.example/app.apk", "evil.apk", 1L),
-                Asset("http://github.com/mpvRex/REX-Player/x.apk", "plain-http.apk", 1L)
+                Asset("http://github.com/Hoorzod/Kino-Player/x.apk", "plain-http.apk", 1L)
             ),
             htmlUrl = "https://evil.example/phish"
         )
@@ -302,7 +302,7 @@ internal class FakePrefs : SharedPreferences {
 
     @Test
     fun sanitizeRelease_keepsTrustedHtmlUrl() {
-        val url = "https://github.com/mpvRex/REX-Player/releases/tag/v5.5.1"
+        val url = "https://github.com/Hoorzod/Kino-Player/releases/tag/v5.5.1"
         val release = Release("v5.5.1", "R", "b", "", emptyList(), htmlUrl = url)
         assertEquals(url, UpdateManager.sanitizeRelease(release).htmlUrl)
     }

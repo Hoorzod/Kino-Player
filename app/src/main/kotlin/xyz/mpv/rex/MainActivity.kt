@@ -345,7 +345,7 @@ class MainActivity : ComponentActivity() {
                 context.startActivity(
                   Intent(
                     Intent.ACTION_VIEW,
-                    (release.htmlUrl ?: "https://github.com/mpvRex/REX-Player/releases/latest").toUri()
+                    (release.htmlUrl ?: "https://github.com/Hoorzod/Kino-Player/releases/latest").toUri()
                   )
                 )
               },

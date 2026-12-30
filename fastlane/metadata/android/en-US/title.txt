@@ -1,1 +1,1 @@
-mpvExtended
+Kino Player

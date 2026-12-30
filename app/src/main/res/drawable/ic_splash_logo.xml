@@ -3,7 +3,7 @@
   Splash icon geometry (no animation) at the Android 12+ spec:
   432dp icon area with all visible art inside the inner 288dp.
 
-  The original mpvRex art fits within roughly 288x273, so it is re-centred
+  The original upstream art fits within roughly 288x273, so it is re-centred
   inside the 432 canvas: the 288 viewport art is offset by +72 on both axes.
 
   Paint order matters: the crown is declared LAST so it draws on top of the
@@ -55,8 +55,8 @@
             <path
                 android:name="crown_path"
                 android:pathData="M 197.078 153.581 L 210.281 121.362 L 222.408 150.778 L 256.331 138.391 L 259.977 170.904 L 295.816 169.501 L 267.977 195.38 L 197.078 153.581 Z"
-                android:fillColor="#f4c542"
-                android:strokeColor="#f4c542"
+                android:fillColor="#00000000"
+                android:strokeColor="#00000000"
                 android:strokeWidth="3"
                 android:strokeLineCap="round"
                 android:strokeLineJoin="round" />

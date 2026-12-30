@@ -1,45 +1,21 @@
-# REX Player
+# Kino Player
 
 <p align="center">
-  <img src="app/src/main/ic_launcher-playstore.png" width="128" height="128" />
-</p>
-
-<p align="center">
-  <b>Feature-rich Android video player based on libmpv.</b>
+  <b>Feature-rich Android video player based on libmpv, with a Shorts-first feed experience.</b>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Platform-Android-brightgreen.svg" />
   <img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" />
-  <img src="https://img.shields.io/badge/Kotlin-2.4.10-purple.svg" />
-  <a href="https://github.com/mpvRex/REX-Player/releases"><img src="https://img.shields.io/github/downloads/mpvRex/REX-Player/total?logo=Github"/></a>
-  <img src="https://img.shields.io/github/stars/mpvRex/REX-Player?style=flat&logo=github" />
+  <a href="https://github.com/Hoorzod/Kino-Player/releases"><img src="https://img.shields.io/github/downloads/Hoorzod/Kino-Player/total?logo=Github"/></a>
+  <img src="https://img.shields.io/github/stars/Hoorzod/Kino-Player?style=flat&logo=github" />
 </p>
 
-<p align="center">
-  <a href="https://trendshift.io/repositories/65794?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-65794" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/65794/daily?language=Kotlin" alt="mpvRex%2FREX-Player | Trendshift" width="250" height="55"/></a>
-</p>
-
-REX Player is an advanced, customizable video player for Android. It combines the versatility of libmpv with a modern Jetpack Compose interface and unique user-centric features.
-
----
-
-## Showcase
-
-<div class="image-row" align="center">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/glassplayer.png" width="92%">
-</div>
-
-<div class="image-row" align="center">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/videoscreen.png" width="31%">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/pip.png" width="31%">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/about.png" width="31%">
-</div>
-
-<div class="image-row" align="center">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/playlistwindow.png" width="48%">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/moresheet.png" width="48%">
-</div>
+Kino Player is a personal fork of [REX Player](https://github.com/mpvRex/REX-Player),
+based on the **v6.2.0** release. It keeps the full REX Player feature set and adds
+Kino-specific improvements, starting with the Shorts experience. Upstream REX Player
+releases are merged in regularly — see [UPSTREAM_SYNC.md](UPSTREAM_SYNC.md) for how that works
+and which upstream version this build is based on.
 
 ---
 
@@ -55,30 +31,20 @@ REX Player is an advanced, customizable video player for Android. It combines th
 
 ## Installation
 
-<div align="center">
-  <a href="https://github.com/mpvRex/REX-Player/releases">
-    <img src="https://img.shields.io/badge/Download-Stable_Release-blue?style=for-the-badge&logo=github" alt="Stable Release">
-  </a>
-  <a href="https://mpvrex.github.io/REX-Player">
-    <img src="https://img.shields.io/badge/Download-Preview_Build-orange?style=for-the-badge&logo=github" alt="Preview Release">
-  </a>
-</div>
+Download the latest APK from the
+[Kino Player releases page](https://github.com/Hoorzod/Kino-Player/releases).
 
-<p align="center"><i>Preview builds may be unstable and are intended for testing only.</i></p>
-
----
-
-## Translations
-
-Translations can be managed using **[Droidlate](https://github.com/estiaksoyeb/Droidlate)** ([PyPI](https://pypi.org/project/droidlate/)), a local, web-based UI designed for editing Android `strings.xml` translation files.
-
-If you would like to contribute to translating REX Player into your language, please refer to the [Translation Contribution Guide](CONTRIBUTING.md#translation-contributions) for step-by-step instructions on running Droidlate locally.
+Kino Player installs as its own app (`com.hoorzod.kino`) and can sit
+side-by-side with REX Player.
 
 ---
 
 ## Credits
 
-REX Player has its roots in **[mpvEx](https://github.com/marlboro-advance/mpvEx)** and **[mpvKt](https://github.com/abdallahmehiz/mpvKt)**, and builds on **[mpv-android](https://github.com/mpv-android/mpv-android)** for libmpv. We're grateful for the foundation they laid.
+Kino Player is a fork of **[REX Player](https://github.com/mpvRex/REX-Player)**.
+REX Player has its roots in **[mpvEx](https://github.com/marlboro-advance/mpvEx)** and **[mpvKt](https://github.com/abdallahmehiz/mpvKt)**,
+and builds on **[mpv-android](https://github.com/mpv-android/mpv-android)** for libmpv.
+We're grateful for the foundation they laid.
 
 ---
 

@@ -205,6 +205,12 @@ object AboutScreen : Screen {
                         style = MaterialTheme.typography.bodyMedium,
                         color = cs.onPrimaryContainer.copy(alpha = 0.85f),
                       )
+                      Spacer(Modifier.height(4.dp))
+                      Text(
+                        text = stringResource(R.string.pref_about_credits),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = cs.onPrimaryContainer.copy(alpha = 0.7f),
+                      )
                     }
                   }
 

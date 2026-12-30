@@ -1,11 +1,11 @@
 blank_issues_enabled: false
 contact_links:
-  - name: 💬 Telegram Community Chat
-    url: https://t.me/mpvRex_chat
-    about: Ask questions, get help, and chat with the community
-  - name: 📢 Telegram Channel
-    url: https://t.me/mpvRex
-    about: News, development announcements, and release updates
+  - name: 💬 GitHub Issues
+    url: https://github.com/Hoorzod/Kino-Player/issues
+    about: Ask questions, get help, and report bugs
+  - name: 📢 Releases
+    url: https://github.com/Hoorzod/Kino-Player/releases
+    about: Download stable releases and read release notes
   - name: 🚀 Preview Builds
-    url: https://mpvrex.github.io/REX-Player
+    url: https://github.com/Hoorzod/Kino-Player/releases
     about: Download and test experimental preview releases
