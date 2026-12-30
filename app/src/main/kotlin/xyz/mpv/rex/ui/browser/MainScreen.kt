@@ -66,6 +66,7 @@ import xyz.mpv.rex.ui.browser.networkstreaming.NetworkStreamingScreen
 import xyz.mpv.rex.ui.browser.playlist.PlaylistScreen
 import xyz.mpv.rex.ui.browser.recentlyplayed.RecentlyPlayedScreen
 import xyz.mpv.rex.ui.browser.shorts.ShortsScreen
+import com.hoorzod.kino.shorts.ui.KinoShortsShell
 import xyz.mpv.rex.ui.browser.you.YouScreen
 import xyz.mpv.rex.ui.browser.selection.SelectionManager
 import xyz.mpv.rex.ui.browser.miniplayer.MiniPlayer
@@ -234,7 +235,9 @@ object MainScreen : Screen {
         if (isShortsEnabled) {
           add(
             VisibleTab("shorts", shortsLabel, Icons.Outlined.VideoLibrary, RexIcons.VideoLibrary) {
-              ShortsScreen().Content()
+              // Kino: Shorts shell (Profile/Home/Collection) replaces the bare feed;
+              // it opens the upstream ShortsScreen player internally.
+              KinoShortsShell()
             }
           )
         }
@@ -312,7 +315,8 @@ object MainScreen : Screen {
     //
     // Zero when there is no bar, so the sheet docks on the window edge rather than leaving a 64 dp
     // gap above a navigation bar that is not being painted.
-    val navBarVisibleForSheet = !hideNavigationBar && visibleTabs.size > 1
+    val navBarVisibleForSheet = (!hideNavigationBar && visibleTabs.size > 1) ||
+      (isShortsEnabled && shortsIdx != -1 && selectedTab == shortsIdx)
     val navBarInsetForSheet =
       ShortNavigationBarDefaults.windowInsets.asPaddingValues().calculateBottomPadding()
     LaunchedEffect(navBarVisibleForSheet, navBarInsetForSheet) {
@@ -415,7 +419,9 @@ object MainScreen : Screen {
         val isShortsTabActive = isShortsEnabled && shortsIdx != -1 && selectedTab == shortsIdx
 
         AnimatedVisibility(
-            visible = !hideNavigationBar && visibleTabs.size > 1,
+            // Kino: app tab bar hidden on Shorts; KinoShortsShell draws its own
+            // Profile/Home/Collection bar at the same 64dp+inset footprint.
+            visible = !hideNavigationBar && visibleTabs.size > 1 && !isShortsTabActive,
             // Dock expand: the navigation bar grows out of the bottom edge it is anchored to.
             enter = RexMotion.dockEnter(LocalContext.current),
             exit = RexMotion.dockExit(LocalContext.current)
@@ -527,7 +533,10 @@ object MainScreen : Screen {
           },
           label = "tab_animation"
         ) { targetTab ->
-          val isNavBarVisible = !hideNavigationBar && visibleTabs.size > 1
+          // Kino: on Shorts the shell bar occupies the same footprint, so keep
+          // providing 64dp+inset / bottom-bar-present for player geometry.
+          val isShortsTarget = targetTab in visibleTabs.indices && visibleTabs[targetTab].id == "shorts"
+          val isNavBarVisible = (!hideNavigationBar && visibleTabs.size > 1) || isShortsTarget
           val navBarBottomInset = ShortNavigationBarDefaults.windowInsets.asPaddingValues().calculateBottomPadding()
           // Docks the content sheet flush against the top edge of the navigation bar (64.dp bar
           // height + device navigation bar inset). Shorts is full-bleed behind its transparent

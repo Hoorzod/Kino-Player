@@ -28,6 +28,9 @@ import xyz.mpv.rex.database.entities.UserStatisticsEntity
 import xyz.mpv.rex.database.entities.ShortsMediaEntity
 import xyz.mpv.rex.database.entities.VideoMetadataEntity
 import xyz.mpv.rex.domain.network.NetworkConnection
+import com.hoorzod.kino.shorts.data.KinoCollectionDao
+import com.hoorzod.kino.shorts.data.KinoCollectionEntity
+import com.hoorzod.kino.shorts.data.KinoCollectionItemEntity
 
 @Database(
   entities = [
@@ -44,8 +47,11 @@ import xyz.mpv.rex.domain.network.NetworkConnection
     BookmarkEntity::class,
     FolderAggregateEntity::class,
     UserStatisticsEntity::class,
+    // Kino Shorts collections (Shorts-only, separate from Playlists)
+    KinoCollectionEntity::class,
+    KinoCollectionItemEntity::class,
   ],
-  version = 23,
+  version = 24,
   exportSchema = true,
 )
 @TypeConverters(NetworkProtocolConverter::class)
@@ -71,4 +77,6 @@ abstract class MpvExDatabase : RoomDatabase() {
   abstract fun folderAggregateDao(): FolderAggregateDao
 
   abstract fun userStatisticsDao(): UserStatisticsDao
+
+  abstract fun kinoCollectionDao(): KinoCollectionDao
 }

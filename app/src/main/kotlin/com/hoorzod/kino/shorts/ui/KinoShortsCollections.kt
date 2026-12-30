@@ -1,0 +1,347 @@
+package com.hoorzod.kino.shorts.ui
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.hoorzod.kino.shorts.data.KinoCollection
+import com.hoorzod.kino.shorts.data.KinoShortsRepository
+import kotlinx.coroutines.launch
+import xyz.mpv.rex.ui.icons.MaterialSymbolIcon
+import xyz.mpv.rex.ui.icons.RexIcon
+
+/**
+ * Collections grid + detail, shared by the Collection tab and the Profile
+ * Collections tab. Tiles follow the TikTok reference: cover thumbnail,
+ * name and video count underneath, "New collection" tile first.
+ * Long-press a tile for rename/delete; long-press a video inside a
+ * collection to remove it.
+ */
+@Composable
+internal fun KinoCollectionsContent(
+    repository: KinoShortsRepository,
+    collections: List<KinoCollection>,
+    onVideoClick: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val scope = rememberCoroutineScope()
+    var openCollectionId by rememberSaveable { mutableStateOf<Long?>(null) }
+    var showCreateDialog by remember { mutableStateOf(false) }
+    var renameTarget by remember { mutableStateOf<KinoCollection?>(null) }
+    var deleteTarget by remember { mutableStateOf<KinoCollection?>(null) }
+
+    val openCollection = collections.firstOrNull { it.id == openCollectionId }
+
+    Box(modifier = modifier.fillMaxSize()) {
+        if (openCollection != null) {
+            BackHandler { openCollectionId = null }
+            KinoCollectionDetail(
+                repository = repository,
+                collection = openCollection,
+                onBack = { openCollectionId = null },
+                onVideoClick = onVideoClick,
+            )
+        } else {
+            Column(modifier = Modifier.fillMaxSize()) {
+                Text(
+                    text = "Collections",
+                    color = Color.White,
+                    style = MaterialTheme.typography.titleLarge,
+                    modifier = Modifier.padding(start = 16.dp, top = 12.dp, bottom = 8.dp),
+                )
+                LazyVerticalGrid(
+                    columns = GridCells.Fixed(3),
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp),
+                ) {
+                    item(key = "__create__") {
+                        KinoCreateCollectionTile(onClick = { showCreateDialog = true })
+                    }
+                    items(collections, key = { it.id }) { collection ->
+                        KinoCollectionTile(
+                            collection = collection,
+                            onClick = { openCollectionId = collection.id },
+                            onRename = { renameTarget = collection },
+                            onDelete = { deleteTarget = collection },
+                        )
+                    }
+                }
+                if (collections.isEmpty()) {
+                    Text(
+                        text = "No collections yet. Create one, then save shorts into it.",
+                        color = Color.White.copy(alpha = 0.6f),
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                    )
+                }
+            }
+        }
+    }
+
+    if (showCreateDialog) {
+        KinoNameDialog(
+            title = "New collection",
+            confirmLabel = "Create",
+            onDismiss = { showCreateDialog = false },
+            onConfirm = { name ->
+                showCreateDialog = false
+                scope.launch { repository.createCollection(name) }
+            },
+        )
+    }
+    renameTarget?.let { target ->
+        KinoNameDialog(
+            title = "Rename collection",
+            confirmLabel = "Rename",
+            initialName = target.name,
+            onDismiss = { renameTarget = null },
+            onConfirm = { name ->
+                renameTarget = null
+                scope.launch { repository.renameCollection(target.id, name) }
+            },
+        )
+    }
+    deleteTarget?.let { target ->
+        KinoConfirmDialog(
+            title = "Delete collection?",
+            message = "\"${target.name}\" will be deleted. The videos themselves stay on your device.",
+            confirmLabel = "Delete",
+            onDismiss = { deleteTarget = null },
+            onConfirm = {
+                deleteTarget = null
+                if (openCollectionId == target.id) openCollectionId = null
+                scope.launch { repository.deleteCollection(target.id) }
+            },
+        )
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun KinoCollectionTile(
+    collection: KinoCollection,
+    onClick: () -> Unit,
+    onRename: () -> Unit,
+    onDelete: () -> Unit,
+) {
+    var menuExpanded by remember(collection.id) { mutableStateOf(false) }
+    Column {
+        Box {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(3f / 4f)
+                    .clip(RoundedCornerShape(10.dp))
+                    .combinedClickable(
+                        onClick = onClick,
+                        onLongClick = { menuExpanded = true },
+                    )
+                    .semantics {
+                        contentDescription =
+                            "Collection ${collection.name}, ${collection.itemCount} videos"
+                    },
+            ) {
+                val cover = collection.coverPath
+                if (cover != null) {
+                    KinoVideoThumbnail(path = cover, modifier = Modifier.fillMaxSize())
+                } else {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(Color.White.copy(alpha = 0.08f)),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        RexIcon(
+                            icon = MaterialSymbolIcon("folder"),
+                            contentDescription = null,
+                            modifier = Modifier.size(36.dp),
+                            tint = Color.White.copy(alpha = 0.4f),
+                        )
+                    }
+                }
+            }
+            DropdownMenu(
+                expanded = menuExpanded,
+                onDismissRequest = { menuExpanded = false },
+            ) {
+                DropdownMenuItem(
+                    text = { Text("Rename") },
+                    onClick = {
+                        menuExpanded = false
+                        onRename()
+                    },
+                )
+                DropdownMenuItem(
+                    text = { Text("Delete") },
+                    onClick = {
+                        menuExpanded = false
+                        onDelete()
+                    },
+                )
+            }
+        }
+        Text(
+            text = collection.name,
+            color = Color.White,
+            style = MaterialTheme.typography.bodyMedium,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(top = 6.dp),
+        )
+        Text(
+            text = if (collection.itemCount == 1) "1 video" else "${collection.itemCount} videos",
+            color = Color.White.copy(alpha = 0.6f),
+            style = MaterialTheme.typography.bodySmall,
+        )
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun KinoCreateCollectionTile(onClick: () -> Unit) {
+    Column {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(3f / 4f)
+                .clip(RoundedCornerShape(10.dp))
+                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f))
+                .combinedClickable(onClick = onClick)
+                .semantics { contentDescription = "Create new collection" },
+            contentAlignment = Alignment.Center,
+        ) {
+            RexIcon(
+                icon = MaterialSymbolIcon("add"),
+                contentDescription = null,
+                modifier = Modifier.size(40.dp),
+                tint = MaterialTheme.colorScheme.primary,
+            )
+        }
+        Text(
+            text = "New collection",
+            color = MaterialTheme.colorScheme.primary,
+            style = MaterialTheme.typography.bodyMedium,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(top = 6.dp),
+        )
+        Text(
+            text = "Create",
+            color = Color.White.copy(alpha = 0.6f),
+            style = MaterialTheme.typography.bodySmall,
+        )
+    }
+}
+
+@Composable
+private fun KinoCollectionDetail(
+    repository: KinoShortsRepository,
+    collection: KinoCollection,
+    onBack: () -> Unit,
+    onVideoClick: (String) -> Unit,
+) {
+    val scope = rememberCoroutineScope()
+    val items by remember(collection.id) { repository.collectionItems(collection.id) }
+        .collectAsState(initial = emptyList())
+    var removeTarget by remember { mutableStateOf<String?>(null) }
+
+    Column(modifier = Modifier.fillMaxSize()) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(end = 16.dp, top = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            IconButton(onClick = onBack) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = "Back to collections",
+                    tint = Color.White,
+                )
+            }
+            Column {
+                Text(
+                    text = collection.name,
+                    color = Color.White,
+                    style = MaterialTheme.typography.titleLarge,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    text = if (collection.itemCount == 1) {
+                        "1 video"
+                    } else {
+                        "${collection.itemCount} videos"
+                    },
+                    color = Color.White.copy(alpha = 0.6f),
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
+        }
+        if (items.isEmpty()) {
+            KinoEmptyState(
+                title = "Nothing here yet",
+                subtitle = "Save a short into this collection and it will show up here.",
+            )
+        } else {
+            KinoVideoGrid(
+                paths = items.map { it.path },
+                onVideoClick = onVideoClick,
+                onVideoLongClick = { path -> removeTarget = path },
+            )
+        }
+    }
+
+    removeTarget?.let { path ->
+        KinoConfirmDialog(
+            title = "Remove from collection?",
+            message = "\"${kinoDisplayName(path)}\" will be removed from \"${collection.name}\".",
+            confirmLabel = "Remove",
+            onDismiss = { removeTarget = null },
+            onConfirm = {
+                removeTarget = null
+                scope.launch { repository.removeFromCollection(collection.id, path) }
+            },
+        )
+    }
+}

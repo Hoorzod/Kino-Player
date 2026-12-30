@@ -24,6 +24,7 @@ import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.bind
 import org.koin.dsl.module
+import com.hoorzod.kino.shorts.data.KinoShortsRepository
 
 /**
  * Migration from version 1 (v1.0.0) to version 2 (v1.1.0)
@@ -688,6 +689,47 @@ val MIGRATION_22_23 = object : Migration(22, 23) {
   }
 }
 
+/**
+ * Migration from version 23 to version 24 (Kino Shorts):
+ * - Adds `isDisliked` column to `shorts_media` (dislike profile list;
+ *   existing rows default to not disliked, loved/blocked data untouched)
+ * - Adds `kino_shorts_collections` + `kino_shorts_collection_items` tables
+ *   for Shorts-only collections (separate from Playlists, FK cascade on
+ *   collection delete, unique collectionId+path)
+ */
+val MIGRATION_23_24 = object : Migration(23, 24) {
+  override fun migrate(db: SupportSQLiteDatabase) {
+    db.execSQL("ALTER TABLE `shorts_media` ADD COLUMN `isDisliked` INTEGER NOT NULL DEFAULT 0")
+    db.execSQL(
+      """
+      CREATE TABLE IF NOT EXISTS `kino_shorts_collections` (
+        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+        `name` TEXT NOT NULL,
+        `createdAt` INTEGER NOT NULL,
+        `updatedAt` INTEGER NOT NULL
+      )
+      """.trimIndent(),
+    )
+    db.execSQL(
+      """
+      CREATE TABLE IF NOT EXISTS `kino_shorts_collection_items` (
+        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+        `collectionId` INTEGER NOT NULL,
+        `path` TEXT NOT NULL,
+        `addedAt` INTEGER NOT NULL,
+        FOREIGN KEY(`collectionId`) REFERENCES `kino_shorts_collections`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE
+      )
+      """.trimIndent(),
+    )
+    db.execSQL(
+      "CREATE UNIQUE INDEX IF NOT EXISTS `index_kino_shorts_collection_items_collectionId_path` ON `kino_shorts_collection_items` (`collectionId`, `path`)",
+    )
+    db.execSQL(
+      "CREATE INDEX IF NOT EXISTS `index_kino_shorts_collection_items_path` ON `kino_shorts_collection_items` (`path`)",
+    )
+  }
+}
+
 val DatabaseModule =
   module {
     single<Json> {
@@ -702,7 +744,7 @@ val DatabaseModule =
       Room
         .databaseBuilder(context, MpvExDatabase::class.java, "mpvex.db")
         .setJournalMode(RoomDatabase.JournalMode.WRITE_AHEAD_LOGGING)
-        .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15, MIGRATION_15_16, MIGRATION_16_17, MIGRATION_17_18, MIGRATION_18_19, MIGRATION_19_20, MIGRATION_20_21, MIGRATION_21_22, MIGRATION_22_23)
+        .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13, MIGRATION_13_14, MIGRATION_14_15, MIGRATION_15_16, MIGRATION_16_17, MIGRATION_17_18, MIGRATION_18_19, MIGRATION_19_20, MIGRATION_20_21, MIGRATION_21_22, MIGRATION_22_23, MIGRATION_23_24)
         .fallbackToDestructiveMigration(false) // This is now safe
         .build()
     }
@@ -747,6 +789,15 @@ val DatabaseModule =
 
     single {
       get<MpvExDatabase>().shortsMediaDao()
+    }
+
+    // Kino Shorts data layer (like/dislike + Shorts-only collections)
+    single {
+      get<MpvExDatabase>().kinoCollectionDao()
+    }
+
+    single {
+      KinoShortsRepository(get())
     }
 
     single {

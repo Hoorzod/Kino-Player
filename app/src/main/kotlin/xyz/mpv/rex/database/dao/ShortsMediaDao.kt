@@ -26,6 +26,9 @@ interface ShortsMediaDao {
     @Query("UPDATE shorts_media SET isLoved = :isLoved WHERE path = :path")
     suspend fun updateLoved(path: String, isLoved: Boolean)
 
+    @Query("UPDATE shorts_media SET isDisliked = :isDisliked WHERE path = :path")
+    suspend fun updateDisliked(path: String, isDisliked: Boolean)
+
     @Query("UPDATE shorts_media SET isBlocked = :isBlocked WHERE path = :path")
     suspend fun updateBlocked(path: String, isBlocked: Boolean)
 }
