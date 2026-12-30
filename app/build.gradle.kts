@@ -41,8 +41,9 @@ android {
     abi {
       isEnable = true
       reset()
-      include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
-      isUniversalApk = true
+      // Kino: ARM64-only builds (smaller APK, less CI artifact storage).
+      include("arm64-v8a")
+      isUniversalApk = false
     }
   }
 
