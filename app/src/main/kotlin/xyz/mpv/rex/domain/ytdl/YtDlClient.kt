@@ -187,10 +187,10 @@ class YtDlClient(
         options: StreamExtractionOptions = StreamExtractionOptions(),
     ): ResolvedStream = withContext(Dispatchers.IO) {
         if (!isAddonInstalled()) {
-            return@withContext ResolvedStream.failure("REX Ytdlp is not installed")
+            return@withContext ResolvedStream.failure("Kino Ytdlp is not installed")
         }
         val service = getService()
-            ?: return@withContext ResolvedStream.failure("Could not connect to REX Ytdlp")
+            ?: return@withContext ResolvedStream.failure("Could not connect to Kino Ytdlp")
 
         // Interface v2 adds audio_tracks_json, v3 adds chapters_json, v4 adds opt_raw_options_json
         // and subtitle selection (write-subs / write-auto-subs / sub-langs). Older addons ignore
@@ -221,10 +221,10 @@ class YtDlClient(
         options: StreamExtractionOptions = StreamExtractionOptions(),
     ): ResolvedPlaylist = withContext(Dispatchers.IO) {
         if (!isAddonInstalled()) {
-            return@withContext ResolvedPlaylist.failure(url, "REX Ytdlp is not installed")
+            return@withContext ResolvedPlaylist.failure(url, "Kino Ytdlp is not installed")
         }
         val service = getService()
-            ?: return@withContext ResolvedPlaylist.failure(url, "Could not connect to REX Ytdlp")
+            ?: return@withContext ResolvedPlaylist.failure(url, "Could not connect to Kino Ytdlp")
 
         try {
             val optionsBundle = YtdlIpcConverter.toOptionsBundle(options)
