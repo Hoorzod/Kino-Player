@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="app/src/main/ic_launcher-web.png" width="120" alt="Kino Player icon" />
+  <img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground_png.png" width="120" alt="Kino Player icon" />
 </p>
 
 <h1 align="center">Kino Player</h1>
