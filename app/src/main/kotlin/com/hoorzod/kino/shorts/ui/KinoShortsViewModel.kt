@@ -12,6 +12,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import xyz.mpv.rex.database.dao.ShortsMediaDao
@@ -114,9 +116,9 @@ class KinoShortsViewModel(application: Application) :
     private fun loadFolders() {
         foldersJob?.cancel()
         foldersJob = viewModelScope.launch {
-            _folders.value = runCatching {
-                CoreMediaScanner.getFlatMediaFolders(getApplication())
-            }.getOrDefault(emptyList())
+            _folders.value = withContext(Dispatchers.IO) {
+                runCatching { CoreMediaScanner.getFlatMediaFolders(getApplication()) }.getOrDefault(emptyList())
+            }
         }
     }
 
@@ -149,9 +151,10 @@ class KinoShortsViewModel(application: Application) :
         _currentFolder.value = folder
         viewModelScope.launch {
             _isFolderLoading.value = true
-            _folderVideos.value = runCatching {
-                VideoScanUtils.getVideosInFolder(getApplication(), folder.path).filterNot { it.isAudio }
-            }.getOrDefault(emptyList())
+            _folderVideos.value = withContext(Dispatchers.IO) {
+                runCatching { VideoScanUtils.getVideosInFolder(getApplication(), folder.path).filterNot { it.isAudio } }
+                    .getOrDefault(emptyList())
+            }
             _isFolderLoading.value = false
         }
     }
