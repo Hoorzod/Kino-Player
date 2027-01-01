@@ -60,7 +60,6 @@ import xyz.mpv.rex.preferences.AppearancePreferences
 import xyz.mpv.rex.preferences.BrowserPreferences
 import xyz.mpv.rex.preferences.preference.collectAsState
 import xyz.mpv.rex.presentation.Screen
-import xyz.mpv.rex.ui.browser.dialogs.CommunityLinksDialog
 import xyz.mpv.rex.ui.browser.folderlist.FolderListScreen
 import xyz.mpv.rex.ui.browser.networkstreaming.NetworkStreamingScreen
 import xyz.mpv.rex.ui.browser.playlist.PlaylistScreen
@@ -321,7 +320,7 @@ object MainScreen : Screen {
       ShortNavigationBarDefaults.windowInsets.asPaddingValues().calculateBottomPadding()
     LaunchedEffect(navBarVisibleForSheet, navBarInsetForSheet) {
       _miniPlayerBottomChromeHeight.value =
-        if (navBarVisibleForSheet) 64.dp + navBarInsetForSheet else navBarInsetForSheet
+        if (navBarVisibleForSheet) (if (isShortsEnabled && shortsIdx != -1 && selectedTab == shortsIdx) 48.dp else 64.dp) + navBarInsetForSheet else navBarInsetForSheet
     }
     // While this screen is pushed over (or not composed), it publishes nothing; the activity then
     // falls back to treating the bar as absent rather than guessing.
@@ -343,56 +342,6 @@ object MainScreen : Screen {
     LaunchedEffect(Unit) {
       tabRequest.collect { tab ->
         selectedTab = tab
-      }
-    }
-
-    // Community Hub auto-popup: Phase 1 (initial 1 min test threshold) / Phase 2 (15 days after "Already joined")
-    val isCommunityPromptPermanentlyDismissed by appearancePreferences.communityPromptDismissedPermanently.collectAsState()
-    val firstOpenTimestamp by appearancePreferences.communityFirstAppOpenTimestamp.collectAsState()
-    val alreadyJoinedTimestamp by appearancePreferences.communityAlreadyJoinedTimestamp.collectAsState()
-    var showCommunityAutoPopup by remember { mutableStateOf(false) }
-    var isFollowupPrompt by remember { mutableStateOf(false) }
-    var hasDismissedThisSession by rememberSaveable { mutableStateOf(false) }
-
-    LaunchedEffect(Unit) {
-      if (firstOpenTimestamp == 0L) {
-        appearancePreferences.communityFirstAppOpenTimestamp.set(System.currentTimeMillis())
-      }
-    }
-
-    val isHomeTabActive = selectedTab in visibleTabs.indices && visibleTabs[selectedTab].id == "home"
-
-    LaunchedEffect(
-      isHomeTabActive,
-      isCommunityPromptPermanentlyDismissed,
-      hasDismissedThisSession,
-      firstOpenTimestamp,
-      alreadyJoinedTimestamp
-    ) {
-      if (isHomeTabActive && !isCommunityPromptPermanentlyDismissed && !hasDismissedThisSession) {
-        val (remainingDelay, isFollowup) = if (alreadyJoinedTimestamp > 0L) {
-          // Phase 2: User clicked "Already joined" in the past -> wait 10 days before follow-up
-          val followupCooldownMs = 10L * 24 * 60 * 60 * 1000L // 10 days
-          val elapsed = System.currentTimeMillis() - alreadyJoinedTimestamp
-          val remaining = (followupCooldownMs - elapsed).coerceAtLeast(0L)
-          remaining to true
-        } else {
-          // Phase 1: User hasn't clicked "Already joined" yet -> wait initial threshold (20 minutes)
-          val initialDelayMs = 20 * 60 * 1000L // 20 minutes
-          val currentFirstOpen = if (firstOpenTimestamp == 0L) System.currentTimeMillis() else firstOpenTimestamp
-          val elapsed = System.currentTimeMillis() - currentFirstOpen
-          val remaining = (initialDelayMs - elapsed).coerceAtLeast(0L)
-          remaining to false
-        }
-
-        if (remainingDelay > 0L) {
-          kotlinx.coroutines.delay(remainingDelay)
-        }
-
-        if (isHomeTabActive && !isCommunityPromptPermanentlyDismissed && !hasDismissedThisSession) {
-          isFollowupPrompt = isFollowup
-          showCommunityAutoPopup = true
-        }
       }
     }
 
@@ -543,7 +492,7 @@ object MainScreen : Screen {
           // bar and consumes this height for its in-page UI padding instead (see ShortPageItem).
           // If the bottom bar is hidden, the content sheet still reserves the device inset so
           // its rounded corners clear the 3-button bar.
-          val navBarHeight = if (isNavBarVisible) 64.dp + navBarBottomInset else navBarBottomInset
+          val navBarHeight = if (isNavBarVisible) (if (isShortsTarget) 48.dp else 64.dp) + navBarBottomInset else navBarBottomInset
           
           CompositionLocalProvider(
             LocalNavigationBarHeight provides navBarHeight,
@@ -560,15 +509,6 @@ object MainScreen : Screen {
       }
     }
 
-    if (showCommunityAutoPopup && !isCommunityPromptPermanentlyDismissed) {
-      CommunityLinksDialog(
-        isFollowupPrompt = isFollowupPrompt,
-        onDismissRequest = {
-          hasDismissedThisSession = true
-          showCommunityAutoPopup = false
-        }
-      )
-    }
   }
 }
 
