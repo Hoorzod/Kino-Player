@@ -97,12 +97,12 @@ class SearchablePreferenceTest {
         // Decoder
         R.string.pref_decoder to "Decoder",
         R.string.pref_decoder_profile_title to "MPV Profile",
-        // RexShorts
-        R.string.pref_category_rexshorts_settings to "RexShorts",
+        // KinoShorts
+        R.string.pref_category_rexshorts_settings to "KinoShorts",
         R.string.pref_category_rexshorts_settings_desc to "RexShorts and Shorts tab configuration",
-        R.string.pref_enable_rexshorts to "Enable RexShorts",
+        R.string.pref_enable_rexshorts to "Enable KinoShorts",
         R.string.pref_enable_rexshorts_summary to "Show the Shorts tab in the bottom navigation bar",
-        R.string.pref_auto_swipe_shorts to "Auto swipe RexShorts",
+        R.string.pref_auto_swipe_shorts to "Auto swipe KinoShorts",
         R.string.pref_auto_swipe_shorts_summary to "Automatically move to the next short after playback finishes",
         R.string.pref_enable_glass_shorts_controls to "Enable glass shorts controls",
         R.string.pref_include_short_horizontal_videos to "Include horizontal videos",
@@ -158,7 +158,7 @@ class SearchablePreferenceTest {
 
         assertTrue("Expected pref_enable_rexshorts in results", foundEnableShorts)
         assertTrue("Expected pref_auto_swipe_shorts in results", foundAutoSwipe)
-        assertTrue("Expected RexShorts category in results", foundShortsCategory)
+        assertTrue("Expected KinoShorts category in results", foundShortsCategory)
     }
 
     @Test
@@ -342,10 +342,10 @@ class SearchablePreferenceTest {
             autoResumeResults.any { it.titleRes == R.string.pref_player_auto_resume_on_ask_title }
         )
 
-        val rexShortsResults = SearchablePreferences.search("rex-shorts", stringResolver)
+        val rexShortsResults = SearchablePreferences.search("kino-shorts", stringResolver)
         assertFalse("Expected results for rex-shorts", rexShortsResults.isEmpty())
         assertTrue(
-            "Expected RexShorts in results",
+            "Expected KinoShorts in results",
             rexShortsResults.any { it.titleRes == R.string.pref_category_rexshorts_settings }
         )
     }
@@ -415,12 +415,17 @@ class SearchablePreferenceTest {
     }
 
     @Test
-    fun `all preferences have unique composite keys`() {
-        val keys = SearchablePreferences.allPreferences.map { pref ->
-            "${pref.titleRes ?: pref.title}_${pref.category}_${pref.screen}"
-        }
+    fun `all preferences have unique preference keys`() {
+        val keys = SearchablePreferences.allPreferences.map { it.preferenceKey }
         val duplicates = keys.groupingBy { it }.eachCount().filter { it.value > 1 }
         assertTrue("Duplicate preference keys found: $duplicates", duplicates.isEmpty())
+    }
+
+    @Test
+    fun `search results contain each preference key only once`() {
+        val results = SearchablePreferences.search("shorts", stringResolver)
+        val keys = results.map { it.preferenceKey }
+        assertEquals(keys.size, keys.toSet().size)
     }
 
     @Test
