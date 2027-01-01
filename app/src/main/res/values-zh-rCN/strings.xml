@@ -26,7 +26,7 @@
     <string name="pref_appearance_category_bottom_nav">底部导航标签页</string>
     <string name="pref_appearance_tab_home_title">首页/文件</string>
     <string name="pref_appearance_tab_home_summary">显示本地文件夹与文件浏览器</string>
-    <string name="pref_appearance_tab_shorts_title">RexShorts</string>
+    <string name="pref_appearance_tab_shorts_title">KinoShorts</string>
     <string name="pref_appearance_tab_shorts_summary">开启竖屏短视频信息流</string>
     <string name="pref_appearance_tab_you_title">“我的”标签页</string>
     <string name="pref_appearance_tab_you_summary">将“最近播放”和“播放列表”合并到同一个标签页</string>
@@ -491,13 +491,6 @@
     <string name="pref_about_donate_upi">UPI</string>
     <string name="pref_about_donate_upi_id" translatable="false">aadiinarvekar@upi</string>
 
-    <string name="pref_about_telegram_title">Telegram</string>
-    <string name="pref_about_telegram_channel">Telegram 频道</string>
-    <string name="pref_about_telegram_channel_summary">加入我们的 Telegram 频道，获取更新和最新消息</string>
-    <string name="pref_about_telegram_group">Telegram 群组</string>
-    <string name="pref_about_telegram_group_summary">加入 Telegram 群组，与社区成员交流讨论</string>
-    <string name="pref_about_telegram_url" translatable="false">https://github.com/Hoorzod/Kino-Player</string>
-    <string name="pref_about_telegram_chat_url" translatable="false">https://github.com/Hoorzod/Kino-Player/issues</string>
 
     <string name="player_sheets_add_ext_sub">加载外部字幕</string>
     <string name="player_sheets_add_ext_audio">加载外置音轨</string>
@@ -1073,7 +1066,7 @@
 
     <!-- YouTube playlist import -->
     <string name="import_youtube_playlist">导入 YouTube 播放列表</string>
-    <string name="import_youtube_playlist_desc">通过 REX Ytdlp 导入 YouTube 播放列表</string>
+    <string name="import_youtube_playlist_desc">通过 Kino Ytdlp 导入 YouTube 播放列表</string>
     <string name="youtube_playlist">YouTube 播放列表</string>
     <string name="youtube_playlist_url_hint">输入 playlist?list=… 链接，或该播放列表中的任意视频链接</string>
     <string name="playlist_name_optional">播放列表名称（可选）</string>
@@ -1086,8 +1079,8 @@
     <string name="youtube_playlist_synced">已从 YouTube 同步播放列表</string>
     <string name="failed_sync_youtube_playlist">同步播放列表失败</string>
     <string name="sync_playlist">同步播放列表</string>
-    <string name="install_ytdlp_hint">播放和导入 YouTube 内容需要安装 REX Ytdlp 配套应用</string>
-    <string name="open_ytdlp_settings">打开 REX Ytdlp 设置</string>
+    <string name="install_ytdlp_hint">播放和导入 YouTube 内容需要安装 Kino Ytdlp 配套应用</string>
+    <string name="open_ytdlp_settings">打开 Kino Ytdlp 设置</string>
     <string name="playlist_auto_sync">自动同步</string>
     <string name="playlist_auto_sync_desc">每次打开播放列表时自动重新同步</string>
     <string name="playlist_auto_sync_period">自动同步周期</string>
@@ -1118,13 +1111,7 @@
     <string name="pref_pins_isolate_title">按视图分别保存置顶项</string>
     <string name="pref_pins_isolate_summary">为树形视图和文件夹视图分别保存置顶的文件夹与文件。关闭后，两种视图共用同一组置顶项。</string>
     <string name="drag_to_reorder">拖动调整顺序</string>
-    <string name="community_links">社区链接</string>
-    <string name="community_hub">社区中心</string>
     <string name="connect_social_media">前往社交平台关注我们</string>
-    <string name="community_already_joined">已经加入</string>
-    <string name="community_never_show_again">不再显示</string>
-    <string name="community_not_now">暂不</string>
-    <string name="community_already_joined_message">你也可以在“设置 → 关于”中找到这些社区链接。</string>
 
     <!-- Sort Dialog Strings -->
     <string name="sort_and_view_options">排序与视图设置</string>
@@ -1135,14 +1122,14 @@
     <string name="pref_category_playback_controls">播放与控制</string>
     <string name="pref_category_file_management">文件管理</string>
     <string name="pref_category_media_settings">媒体设置</string>
-    <string name="pref_category_rexshorts">RexShorts</string>
-    <string name="pref_category_rexshorts_settings">RexShorts 设置</string>
+    <string name="pref_category_rexshorts">KinoShorts</string>
+    <string name="pref_category_rexshorts_settings">KinoShorts 设置</string>
     <string name="pref_category_rexshorts_settings_desc">管理功能开关、随机播放和已屏蔽内容</string>
     <string name="pref_category_advanced_about">高级设置与关于</string>
 
     <!-- Shorts preference screen -->
-    <string name="pref_enable_rexshorts">启用 RexShorts</string>
-    <string name="pref_enable_rexshorts_summary">在底部导航栏中显示 RexShorts 标签页</string>
+    <string name="pref_enable_rexshorts">启用 KinoShorts</string>
+    <string name="pref_enable_rexshorts_summary">在底部导航栏中显示 KinoShorts 标签页</string>
     <string name="pref_auto_swipe_shorts">自动切换下一条短视频</string>
     <string name="pref_auto_swipe_shorts_summary">当前视频播放完毕后自动滑动切换下一条</string>
     <string name="pref_enable_glass_shorts_controls">毛玻璃短视频控件</string>
@@ -1277,7 +1264,7 @@
     <string name="video_quality">视频画质</string>
     <string name="video_quality_auto">自动</string>
     <string name="video_quality_not_available">此媒体没有可用的视频流画质选项</string>
-    <string name="video_quality_addon_outdated">请更新 REX Ytdlp 配套应用，以启用画质切换功能</string>
+    <string name="video_quality_addon_outdated">请更新 Kino Ytdlp 配套应用，以启用画质切换功能</string>
     <string name="video_quality_set_as_default">将“%1$s”设为默认画质</string>
     <string name="video_quality_default_saved">默认画质已设为 %1$s</string>
 
