@@ -36,7 +36,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.hoorzod.kino.shorts.data.KinoShortsRepository
 import org.koin.compose.koinInject
 import xyz.mpv.rex.preferences.BrowserPreferences
-import xyz.mpv.rex.preferences.preference.changes
 import xyz.mpv.rex.ui.browser.LocalBottomBarPresent
 import xyz.mpv.rex.ui.browser.LocalNavigationBarHeight
 import xyz.mpv.rex.ui.browser.shorts.ShortsScreen
