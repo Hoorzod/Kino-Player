@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -49,6 +50,8 @@ class KinoShortsViewModel(application: Application) :
     /** Persisted source-folder selection; empty set means "all folders". */
     val selectedFolders: StateFlow<Set<String>> =
         browserPreferences.shortsSourceFolders.stateIn(viewModelScope)
+    val lastWatchedPath: StateFlow<String> =
+        browserPreferences.lastWatchedShortPath.stateIn(viewModelScope)
 
     private var loadJob: Job? = null
     private var foldersJob: Job? = null
