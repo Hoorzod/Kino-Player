@@ -16,7 +16,7 @@
 	<string name="pref_appearance_category_bottom_nav">Вкладки нижньої панелі</string>
 	<string name="pref_appearance_tab_home_title">Головна / Файли</string>
 	<string name="pref_appearance_tab_home_summary">Показати локальні теки та файловий менеджер</string>
-	<string name="pref_appearance_tab_shorts_title">RexShorts</string>
+	<string name="pref_appearance_tab_shorts_title">KinoShorts</string>
 	<string name="pref_appearance_tab_shorts_summary">Увімкнути стрічку динамічних вертикальних відео</string>
 	<string name="pref_appearance_tab_recents_title">Нещодавно відтворені</string>
 	<string name="pref_appearance_tab_recents_summary">Швидко відновити попередні відеосеанси</string>
@@ -369,11 +369,6 @@
 	<string name="pref_about_donate_paypal_summary">Підтримати розробника на PayPal</string>
 	<string name="pref_about_donate_upi">UPI</string>
 
-	<string name="pref_about_telegram_title">Telegram</string>
-	<string name="pref_about_telegram_channel">Канал Telegram</string>
-	<string name="pref_about_telegram_channel_summary">Приєднуйтесь до нашого каналу для новин та оновлень</string>
-	<string name="pref_about_telegram_group">Група чату Telegram</string>
-	<string name="pref_about_telegram_group_summary">Обговорюйте та спілкуйтеся зі спільнотою</string>
 
 	<string name="player_sheets_add_ext_sub">Додати зовнішні субтитри</string>
 	<string name="player_sheets_add_ext_audio">Додати зовнішні аудіодоріжки</string>
@@ -895,13 +890,7 @@
 	<string name="folders_count">Теки (%1$d)</string>
 	<string name="media_count">Медіа (%1$d)</string>
 	<string name="drag_to_reorder">Перетягніть для зміни порядку</string>
-	<string name="community_links">Посилання спільноти</string>
-	<string name="community_hub">Хаб спільноти</string>
 	<string name="connect_social_media">З\'єднайтеся з нами в соціальних мережах</string>
-	<string name="community_already_joined">Вже приєднано</string>
-	<string name="community_never_show_again">Більше не показувати</string>
-	<string name="community_not_now">Не зараз</string>
-	<string name="community_already_joined_message">Ви також можете знайти ці посилання спільноти в Налаштування → Про програму.</string>
 
 	<!-- Sort Dialog Strings -->
 	<string name="sort_and_view_options">Сортування та параметри перегляду</string>
@@ -912,13 +901,13 @@
 	<string name="pref_category_playback_controls">Відтворення та керування</string>
 	<string name="pref_category_file_management">Керування файлами</string>
 	<string name="pref_category_media_settings">Налаштування медіа</string>
-	<string name="pref_category_rexshorts">RexShorts</string>
-	<string name="pref_category_rexshorts_settings">Налаштування RexShorts</string>
+	<string name="pref_category_rexshorts">KinoShorts</string>
+	<string name="pref_category_rexshorts_settings">Налаштування KinoShorts</string>
 	<string name="pref_category_rexshorts_settings_desc">Керування увімкненням/вимкненням, перемішуванням та заблокованим контентом</string>
 	<string name="pref_category_advanced_about">Розширені та Про програму</string>
 
 	<!-- Shorts preference screen -->
-	<string name="pref_enable_rexshorts">Увімкнути RexShorts</string>
+	<string name="pref_enable_rexshorts">Увімкнути KinoShorts</string>
 	<string name="pref_enable_rexshorts_summary">Показувати вкладку Shorts у нижній панелі навігації</string>
 	<string name="pref_auto_swipe_shorts">Авто-свайп до наступного короткого відео</string>
 	<string name="pref_auto_swipe_shorts_summary">Автоматично свайпати до наступного короткого відео при завершенні поточного</string>
