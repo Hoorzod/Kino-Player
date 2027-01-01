@@ -127,7 +127,7 @@ object SearchablePreferences {
             add(SearchablePreference(
                 titleRes = R.string.pref_appearance_tab_shorts_title,
                 summaryRes = R.string.pref_appearance_tab_shorts_summary,
-                keywords = listOf("shorts", "tab", "navigation", "bottom bar", "rexshorts"),
+                keywords = listOf("shorts", "tab", "navigation", "bottom bar", "kinoshorts"),
                 category = "Appearance",
                 screen = AppearancePreferencesScreen,
                 targetIndex = 5,
@@ -1347,47 +1347,47 @@ object SearchablePreferences {
             add(SearchablePreference(
                 titleRes = R.string.pref_category_rexshorts_settings,
                 summaryRes = R.string.pref_category_rexshorts_settings_desc,
-                keywords = listOf("shorts", "rexshorts", "tiktok", "reels", "vertical", "video"),
-                category = "RexShorts",
+                keywords = listOf("shorts", "kinoshorts", "tiktok", "reels", "vertical", "video"),
+                category = "KinoShorts",
                 screen = ShortsPreferencesScreen,
                 targetIndex = 0,
             ))
             add(SearchablePreference(
                 titleRes = R.string.pref_enable_rexshorts,
                 summaryRes = R.string.pref_enable_rexshorts_summary,
-                keywords = listOf("shorts", "rexshorts", "enable", "disable", "tab", "vertical"),
-                category = "RexShorts",
+                keywords = listOf("shorts", "kinoshorts", "enable", "disable", "tab", "vertical"),
+                category = "KinoShorts",
                 screen = ShortsPreferencesScreen,
                 targetIndex = 1,
             ))
             add(SearchablePreference(
                 titleRes = R.string.pref_auto_swipe_shorts,
                 summaryRes = R.string.pref_auto_swipe_shorts_summary,
-                keywords = listOf("auto swipe", "loop", "shorts", "rexshorts", "continuous"),
-                category = "RexShorts",
+                keywords = listOf("auto swipe", "loop", "shorts", "kinoshorts", "continuous"),
+                category = "KinoShorts",
                 screen = ShortsPreferencesScreen,
                 targetIndex = 1,
             ))
             add(SearchablePreference(
                 titleRes = R.string.pref_enable_glass_shorts_controls,
                 summaryRes = R.string.pref_enable_glass_shorts_controls_summary,
-                keywords = listOf("glass", "controls", "shorts", "rexshorts", "appearance", "blur"),
-                category = "RexShorts",
+                keywords = listOf("glass", "controls", "shorts", "kinoshorts", "appearance", "blur"),
+                category = "KinoShorts",
                 screen = ShortsPreferencesScreen,
                 targetIndex = 1,
             ))
             add(SearchablePreference(
                 titleRes = R.string.pref_include_short_horizontal_videos,
                 summaryRes = R.string.pref_include_short_horizontal_videos_summary,
-                keywords = listOf("horizontal", "landscape", "short videos", "shorts", "rexshorts"),
-                category = "RexShorts",
+                keywords = listOf("horizontal", "landscape", "short videos", "shorts", "kinoshorts"),
+                category = "KinoShorts",
                 screen = ShortsPreferencesScreen,
                 targetIndex = 3,
             ))
             add(SearchablePreference(
                 titleRes = R.string.pref_max_horizontal_video_duration,
                 keywords = listOf("duration", "max duration", "minutes", "horizontal", "shorts"),
-                category = "RexShorts",
+                category = "KinoShorts",
                 screen = ShortsPreferencesScreen,
                 targetIndex = 3,
             ))
@@ -1395,7 +1395,7 @@ object SearchablePreferences {
                 titleRes = R.string.pref_sourced_folders,
                 summaryRes = R.string.pref_sourced_folders_all,
                 keywords = listOf("sourced folders", "folders", "shorts", "source", "select"),
-                category = "RexShorts",
+                category = "KinoShorts",
                 screen = ShortsPreferencesScreen,
                 targetIndex = 3,
             ))
@@ -1403,7 +1403,7 @@ object SearchablePreferences {
                 titleRes = R.string.pref_blocked_videos,
                 summaryRes = R.string.pref_blocked_videos_summary,
                 keywords = listOf("blocked", "blacklist", "hide", "shorts", "manage"),
-                category = "RexShorts",
+                category = "KinoShorts",
                 screen = ShortsPreferencesScreen,
                 targetIndex = 5,
             ))
@@ -1419,7 +1419,7 @@ object SearchablePreferences {
             ))
             add(SearchablePreference(
                 title = "yt-dlp",
-                summary = "Manage REX Ytdlp & extractor preferences",
+                summary = "Manage Kino Ytdlp & extractor preferences",
                 keywords = listOf("ytdl", "yt-dlp", "youtube", "extractor", "stream", "downloader", "addon"),
                 category = "Integrations",
                 screen = YtdlSettingsScreen,
