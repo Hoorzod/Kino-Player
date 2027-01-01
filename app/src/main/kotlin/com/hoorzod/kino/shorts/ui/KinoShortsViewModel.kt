@@ -71,7 +71,7 @@ class KinoShortsViewModel(application: Application) :
         uiPrefs.edit().putInt("grid_columns", value).apply()
     }
 
-    fun sortedVideos(source: List<Video>): List<Video> {
+    fun sortVideosForDisplay(source: List<Video>): List<Video> {
         val descending = _sortMode.value.endsWith("_desc")
         val comparator = when (_sortMode.value.substringBeforeLast("_")) {
             "name" -> compareBy<Video> { it.displayName.lowercase() }

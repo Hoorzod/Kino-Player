@@ -39,7 +39,7 @@ internal fun KinoShortsFolders(
     val folderVideos by viewModel.folderVideos.collectAsState()
     val isLoading by viewModel.isFolderLoading.collectAsState()
     val columns by viewModel.gridColumns.collectAsState()
-    val sortedFolderVideos = viewModel.sortedVideos(folderVideos)
+    val orderedFolderVideos = viewModel.sortVideosForDisplay(folderVideos)
     var sortMenuOpen by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
 
     BackHandler(enabled = currentFolder != null) { viewModel.closeFolder() }
@@ -114,7 +114,7 @@ internal fun KinoShortsFolders(
                 horizontalArrangement = Arrangement.spacedBy(2.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
-                items(sortedFolderVideos, key = { it.path }) { video ->
+                items(orderedFolderVideos, key = { it.path }) { video ->
                     KinoVideoTile(
                         path = video.path,
                         durationLabel = video.durationFormatted,

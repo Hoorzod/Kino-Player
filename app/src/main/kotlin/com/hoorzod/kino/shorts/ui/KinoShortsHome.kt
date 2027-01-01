@@ -53,8 +53,8 @@ internal fun KinoShortsHome(
     val lastWatchedPath by viewModel.lastWatchedPath.collectAsState()
     val gridState = rememberLazyGridState()
     val scope = rememberCoroutineScope()
-    val sortedVideos = viewModel.sortedVideos(videos)
-    val watchedIndex = sortedVideos.indexOfFirst { it.path == lastWatchedPath }
+    val orderedVideos = viewModel.sortVideosForDisplay(videos)
+    val watchedIndex = orderedVideos.indexOfFirst { it.path == lastWatchedPath }
     val columns by viewModel.gridColumns.collectAsState()
     var sortMenuOpen by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
 
@@ -110,7 +110,7 @@ internal fun KinoShortsHome(
                     horizontalArrangement = Arrangement.spacedBy(2.dp),
                     verticalArrangement = Arrangement.spacedBy(2.dp),
                 ) {
-                    items(sortedVideos, key = { it.path }) { video ->
+                    items(orderedVideos, key = { it.path }) { video ->
                         KinoVideoTile(
                             path = video.path,
                             durationLabel = video.durationFormatted,
