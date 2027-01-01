@@ -96,7 +96,7 @@ internal fun KinoShortsFolders(
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
-            if (currentFolder != null) {
+            if (currentFolder != null && selectedPaths.isEmpty() && selectedFolderPaths.isEmpty()) {
                 IconButton(onClick = { sortMenuOpen = true }) { Icon(Icons.Filled.Sort, contentDescription = "Sort", tint = Color.White) }
                 DropdownMenu(expanded = sortMenuOpen, onDismissRequest = { sortMenuOpen = false }) {
                     listOf("name_asc" to "Name ↑", "name_desc" to "Name ↓", "date_asc" to "Date ↑", "date_desc" to "Date ↓", "size_asc" to "Size ↑", "size_desc" to "Size ↓", "duration_asc" to "Duration ↑", "duration_desc" to "Duration ↓").forEach { (value, label) ->
