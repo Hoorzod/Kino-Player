@@ -594,9 +594,6 @@ private fun FinishedPageItem(
     onRestart: () -> Unit,
     onReshuffle: () -> Unit
 ) {
-    val browserPreferences = koinInject<BrowserPreferences>()
-    val enableGlass by browserPreferences.enableGlassShortsControls.collectAsState()
-
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -1831,7 +1828,7 @@ private fun ActionColumn(
                 ActionButton(
                     icon = if (isLoved) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
                     label = stringResource(R.string.kino_shorts_like),
-                    iconColor = if (isLoved) MaterialTheme.colorScheme.primary else Color.White,
+                    iconColor = if (isLoved) Color(0xFFFF2D55) else Color.White,
                     showLabel = false,
                     jellyOnTrigger = true,
                     externalJellyTrigger = loveJellyTrigger,
@@ -1844,7 +1841,7 @@ private fun ActionColumn(
             ActionButton(
                 icon = if (isDisliked) Icons.Filled.ThumbDown else Icons.Filled.ThumbDownOffAlt,
                 label = stringResource(R.string.kino_shorts_dislike),
-                iconColor = if (isDisliked) MaterialTheme.colorScheme.primary else Color.White,
+                iconColor = if (isDisliked) Color(0xFF4DA3FF) else Color.White,
                 showLabel = false,
                 onClick = onDislike
             )
@@ -1854,7 +1851,7 @@ private fun ActionColumn(
             ActionButton(
                 icon = if (isSaved) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
                 label = stringResource(R.string.kino_shorts_save),
-                iconColor = if (isSaved) MaterialTheme.colorScheme.primary else Color.White,
+                iconColor = if (isSaved) Color(0xFFFFC400) else Color.White,
                 showLabel = false,
                 onClick = onSave
             )
@@ -1900,28 +1897,7 @@ private fun ActionButton(
         }
     }
 
-    val buttonModifier = if (enableGlass) {
-        Modifier.glassSurface(
-            shape = CircleShape,
-            backgroundColor = Color.White.copy(alpha = 0.05f),
-            borderColor = Color.White.copy(alpha = 0.15f),
-            borderWidth = 1.dp,
-            outerShadowColor = Color.Black.copy(alpha = 0.00f),
-            outerShadowBlur = 0.dp,
-            outerShadowOffsetX = 0.dp,
-            outerShadowOffsetY = 0.dp,
-            innerHighlightColor = Color.White.copy(alpha = 0.35f),
-            innerHighlightBlur = 5.dp,
-            innerHighlightOffsetX = (-2).dp,
-            innerHighlightOffsetY = (-2).dp,
-            innerShadowColor = Color.Black.copy(alpha = 0.35f),
-            innerShadowBlur = 5.dp,
-            innerShadowOffsetX = 2.dp,
-            innerShadowOffsetY = 2.dp
-        )
-    } else {
-        Modifier.background(Color.White.copy(alpha = 0.15f), shape = CircleShape)
-    }
+    val buttonModifier = Modifier
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
