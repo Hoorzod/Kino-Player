@@ -53,7 +53,6 @@ internal fun KinoShortsHome(
     onVideoClick: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val repository = koinInject<KinoShortsRepository>()
     val videos by viewModel.videos.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
     val lastWatchedPath by viewModel.lastWatchedPath.collectAsState()
