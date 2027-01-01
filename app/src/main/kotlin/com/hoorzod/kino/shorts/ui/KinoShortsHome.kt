@@ -42,6 +42,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
+import org.koin.compose.koinInject
+import com.hoorzod.kino.shorts.data.KinoShortsRepository
 
 /**
  * Shorts Home landing: a 3-column grid of discovered shorts, with a
@@ -53,6 +55,7 @@ internal fun KinoShortsHome(
     onVideoClick: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val repository = koinInject<KinoShortsRepository>()
     val videos by viewModel.videos.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
     val lastWatchedPath by viewModel.lastWatchedPath.collectAsState()
@@ -73,9 +76,13 @@ internal fun KinoShortsHome(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (selectedPaths.isNotEmpty()) {
-                Text(selectedPaths.size.toString() + " selected", color = Color.White, modifier = Modifier.weight(1f))
-                TextButton(onClick = { selectedPaths = orderedVideos.map { it.path }.toSet() }) { Text("Select all") }
-                TextButton(onClick = { selectedPaths = emptySet() }) { Text("Close") }
+                KinoFileSelectionActions(
+                    selectedPaths = selectedPaths,
+                    allPaths = orderedVideos.map { it.path },
+                    repository = repository,
+                    onSelectionChange = { selectedPaths = it },
+                    onRefresh = { viewModel.refresh() },
+                )
             } else {
             Text(
                 text = "Shorts",
