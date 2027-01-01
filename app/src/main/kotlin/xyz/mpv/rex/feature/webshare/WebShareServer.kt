@@ -186,7 +186,7 @@ class WebShareServer(
     }
 
     val response = newChunkedResponse(Response.Status.OK, "application/zip", pipedIn)
-    response.addHeader("Content-Disposition", "attachment; filename=\"REX_Player_shared_files.zip\"")
+    response.addHeader("Content-Disposition", "attachment; filename=\"Kino_Player_shared_files.zip\"")
     return response
   }
 
