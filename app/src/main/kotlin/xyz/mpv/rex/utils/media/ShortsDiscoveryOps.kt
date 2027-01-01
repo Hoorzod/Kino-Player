@@ -64,94 +64,19 @@ object ShortsDiscoveryOps {
         } else {
             flatFolders
         }
+        val blocked = shortsMediaDao.getAllShortsMedia()
+            .filter { it.isBlocked }
+            .map { it.path }
+            .toSet()
 
-        val allVideos = filteredFolders.flatMap { folder ->
-            VideoScanUtils.getVideosInFolder(context, folder.path)
-        }.filter { !it.isAudio }
-
-        val elimination = SelectionRules(
-            includeHorizontal = browserPreferences.includeShortHorizontalVideos.get(),
-            maxHorizontalMs = browserPreferences.maxHorizontalVideoDurationMinutes.get() * 60 * 1000L,
-            manuallyAdded = shortsMediaDao.getAllShortsMedia()
-                .filter { it.isManuallyAdded }
-                .map { it.path }
-                .toSet(),
-            blocked = shortsMediaDao.getAllShortsMedia()
-                .filter { it.isBlocked }
-                .map { it.path }
-                .toSet(),
-        )
-
-        // Paths already emitted or already disproved. Anything in here is skipped by
-        // later passes, which is what keeps the total MediaInfo work bounded by the
-        // files whose orientation genuinely could not be determined cheaply.
-        val resolved = HashSet<String>(allVideos.size)
-
-        fun emitResolved(video: Video, width: Int, height: Int, durationMs: Long) {
-            if (!resolved.add(video.path)) return
-            if (elimination.isAccepted(video.path, width, height, durationMs)) {
-                trySend(video)
-            }
-        }
-
-        try {
-            // --- Pass 1: orientation already known from MediaStore ---
-            for (video in allVideos) {
-                val (w, h) = displayDimensions(video.width, video.height, video.rotation)
-                if (w > 0 && h > 0) {
-                    emitResolved(video, w, h, video.duration)
+        // Shorts now includes every video, regardless of aspect ratio or duration.
+        // Emit the MediaStore row immediately to keep cold-start latency low.
+        for (folder in filteredFolders) {
+            for (video in VideoScanUtils.getVideosInFolder(context, folder.path)) {
+                if (!video.isAudio && video.path !in blocked) {
+                    trySend(video)
                 }
             }
-
-            // --- Pass 2: cheap probe on rows MediaStore already timed ---
-            val toProbe = allVideos.filter { it.path !in resolved && it.duration > 0 }
-            for (video in toProbe) {
-                val probed = metadataCache.probeResolution(video)
-                if (probed != null) {
-                    emitResolved(video, probed.first, probed.second, video.duration)
-                }
-            }
-
-            // --- Pass 3: MediaInfo for everything still undecided ---
-            val undecided = allVideos.filter { it.path !in resolved }
-            val files = undecided.mapNotNull { video ->
-                val file = File(video.path)
-                if (file.exists()) Triple(file, video.uri, video.displayName) else null
-            }
-            val byPath = undecided.associateBy { it.path }
-
-            metadataCache.walkMetadata(files) { path, metadata ->
-                val video = byPath[path] ?: return@walkMetadata
-                if (path in resolved) return@walkMetadata
-
-                // If MediaInfo could not report a resolution but MediaStore already said
-                // portrait, keep the video instead of losing a valid short.
-                val w: Int
-                val h: Int
-                if (metadata.width > 0 && metadata.height > 0) {
-                    val rotated = displayDimensions(metadata.width, metadata.height, metadata.rotation)
-                    w = rotated.first
-                    h = rotated.second
-                } else if (video.width > 0 && video.height > 0) {
-                    val rotated = displayDimensions(video.width, video.height, video.rotation)
-                    w = rotated.first
-                    h = rotated.second
-                } else {
-                    resolved.add(path)
-                    return@walkMetadata
-                }
-
-                val durationMs = if (metadata.durationMs > 0) metadata.durationMs else video.duration
-                resolved.add(path)
-
-                if (elimination.isAccepted(path, w, h, durationMs)) {
-                    trySend(enrich(video, metadata))
-                }
-            }
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            Log.e(TAG, "Error discovering shorts", e)
         }
     }.flowOn(Dispatchers.IO)
 

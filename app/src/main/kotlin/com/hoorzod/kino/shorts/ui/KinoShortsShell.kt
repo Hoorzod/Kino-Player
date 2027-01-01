@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -45,10 +46,10 @@ import xyz.mpv.rex.ui.theme.MpvexShortsTheme
 import java.io.File
 
 private enum class KinoShortsTab(val label: String, val symbol: String) {
-    Profile("Profile", "person"),
     Home("Home", "home"),
     Folders("Folders", "folder_open"),
     Collection("Collection", "collections_bookmark"),
+    Profile("Profile", "person"),
 }
 
 /** Kino Shorts with a compact five-action navigation bar. */
@@ -90,10 +91,11 @@ fun KinoShortsShell() {
             Box(
                 modifier = Modifier.fillMaxSize().background(Color.Black),
             ) {
+                val statusBarInset = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(bottom = barHeight),
+                        .padding(top = statusBarInset, bottom = barHeight),
                 ) {
                     when (selectedTab) {
                         KinoShortsTab.Profile -> KinoShortsProfile(
@@ -113,7 +115,13 @@ fun KinoShortsShell() {
                                 playerRestrictedPaths = null
                             },
                         )
-                        KinoShortsTab.Folders -> KinoShortsFolders(viewModel = homeViewModel)
+                        KinoShortsTab.Folders -> KinoShortsFolders(
+                            viewModel = homeViewModel,
+                            onVideoClick = { path ->
+                                playerPath = path
+                                playerRestrictedPaths = homeViewModel.folderVideos.value.map { it.path }
+                            },
+                        )
                         KinoShortsTab.Collection -> KinoCollectionsContent(
                             repository = repository,
                             collections = collections,
@@ -170,11 +178,11 @@ private fun KinoShortsBottomBar(
     modifier: Modifier = Modifier,
 ) {
     val items = listOf(
-        KinoShortsTab.Profile,
         KinoShortsTab.Home,
-        null,
         KinoShortsTab.Folders,
+        null,
         KinoShortsTab.Collection,
+        KinoShortsTab.Profile,
     )
     Row(
         modifier = modifier
@@ -187,7 +195,7 @@ private fun KinoShortsBottomBar(
         items.forEach { tab ->
             val isPlayer = tab == null
             val selected = tab == selectedTab
-            val tint = if (selected) Color.White else Color.White.copy(alpha = 0.58f)
+            val tint = if (selected) Color(0xFFFF2D55) else Color.White
             Box(
                 modifier = Modifier
                     .weight(1f)

@@ -22,6 +22,9 @@ import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.IconButton
+import androidx.compose.material.icons.filled.Menu
+import xyz.mpv.rex.ui.browser.MainScreen
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -62,6 +65,9 @@ internal fun KinoShortsHome(
                 style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.weight(1f),
             )
+            IconButton(onClick = { MainScreen.requestTab(0) }) {
+                Icon(Icons.Filled.Menu, contentDescription = "Main menu", tint = Color.White)
+            }
             if (isLoading && videos.isNotEmpty()) {
                 CircularProgressIndicator(
                     color = MaterialTheme.colorScheme.primary,
@@ -80,8 +86,7 @@ internal fun KinoShortsHome(
                 isLoading && videos.isEmpty() -> KinoLoadingState("Finding shorts…")
                 videos.isEmpty() -> KinoEmptyState(
                     title = "No shorts found",
-                    subtitle = "No vertical videos in the selected folders. " +
-                        "Choose folders from the Folders tab, or check media permissions.",
+                    subtitle = "No videos found. Check media permissions or refresh the library.",
                 )
                 else -> LazyVerticalGrid(
                     columns = GridCells.Fixed(3),

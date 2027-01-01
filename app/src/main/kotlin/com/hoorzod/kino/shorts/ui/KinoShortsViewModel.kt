@@ -20,6 +20,7 @@ import xyz.mpv.rex.domain.media.model.MediaFolder
 import xyz.mpv.rex.domain.media.model.Video
 import xyz.mpv.rex.preferences.BrowserPreferences
 import xyz.mpv.rex.utils.media.ShortsDiscoveryOps
+import xyz.mpv.rex.utils.storage.VideoScanUtils
 import xyz.mpv.rex.utils.storage.CoreMediaScanner
 
 /**
@@ -40,6 +41,15 @@ class KinoShortsViewModel(application: Application) :
 
     private val _folders = MutableStateFlow<List<MediaFolder>>(emptyList())
     val folders: StateFlow<List<MediaFolder>> = _folders.asStateFlow()
+
+    private val _currentFolder = MutableStateFlow<MediaFolder?>(null)
+    val currentFolder: StateFlow<MediaFolder?> = _currentFolder.asStateFlow()
+
+    private val _folderVideos = MutableStateFlow<List<Video>>(emptyList())
+    val folderVideos: StateFlow<List<Video>> = _folderVideos.asStateFlow()
+
+    private val _isFolderLoading = MutableStateFlow(false)
+    val isFolderLoading: StateFlow<Boolean> = _isFolderLoading.asStateFlow()
 
     private val _videos = MutableStateFlow<List<Video>>(emptyList())
     val videos: StateFlow<List<Video>> = _videos.asStateFlow()
@@ -104,6 +114,22 @@ class KinoShortsViewModel(application: Application) :
                 _isLoading.value = false
             }
         }
+    }
+
+    fun openFolder(folder: MediaFolder) {
+        _currentFolder.value = folder
+        viewModelScope.launch {
+            _isFolderLoading.value = true
+            _folderVideos.value = runCatching {
+                VideoScanUtils.getVideosInFolder(getApplication(), folder.path).filterNot { it.isAudio }
+            }.getOrDefault(emptyList())
+            _isFolderLoading.value = false
+        }
+    }
+
+    fun closeFolder() {
+        _currentFolder.value = null
+        _folderVideos.value = emptyList()
     }
 
     /** True when [folder] currently feeds Shorts (empty selection = all). */

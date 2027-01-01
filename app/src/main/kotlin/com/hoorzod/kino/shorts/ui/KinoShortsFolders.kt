@@ -1,5 +1,6 @@
 package com.hoorzod.kino.shorts.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -8,8 +9,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -21,60 +24,89 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
-/** Folder inclusion controls backed by the existing shortsSourceFolders preference. */
+/** Browse folders and open their videos. */
 @Composable
 internal fun KinoShortsFolders(
     viewModel: KinoShortsViewModel,
+    onVideoClick: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val folders by viewModel.folders.collectAsState()
-    val selected by viewModel.selectedFolders.collectAsState()
+    val currentFolder by viewModel.currentFolder.collectAsState()
+    val folderVideos by viewModel.folderVideos.collectAsState()
+    val isLoading by viewModel.isFolderLoading.collectAsState()
+
+    BackHandler(enabled = currentFolder != null) { viewModel.closeFolder() }
 
     Column(modifier = modifier.fillMaxSize()) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            if (currentFolder != null) {
+                TextButton(onClick = { viewModel.closeFolder() }) { Text("Back") }
+            }
             Column(modifier = Modifier.weight(1f)) {
-                Text("Folders", color = Color.White, style = MaterialTheme.typography.titleLarge)
                 Text(
-                    if (selected.isEmpty()) "All folders included" else "${selected.size} selected",
+                    currentFolder?.name ?: "Folders",
+                    color = Color.White,
+                    style = MaterialTheme.typography.titleLarge,
+                )
+                Text(
+                    if (currentFolder == null) "${folders.size} folders" else "${folderVideos.size} videos",
                     color = Color.White.copy(alpha = 0.6f),
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
-            TextButton(onClick = { viewModel.selectAllFolders() }) { Text("Select all") }
         }
 
-        if (folders.isEmpty()) {
-            KinoEmptyState(
-                title = "No folders found",
-                subtitle = "Check media permissions and refresh the Shorts Home screen.",
-            )
+        if (currentFolder == null) {
+            if (folders.isEmpty()) {
+                KinoEmptyState("No folders found", "Check media permissions and refresh Shorts Home.")
+            } else {
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    items(folders, key = { it.path }) { folder ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth()
+                                .clickable { viewModel.openFolder(folder) }
+                                .padding(horizontal = 16.dp, vertical = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(folder.name, color = Color.White, style = MaterialTheme.typography.bodyLarge)
+                                Text(
+                                    "${folder.videoCount} videos",
+                                    color = Color.White.copy(alpha = 0.55f),
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                            }
+                            Text("›", color = Color.White.copy(alpha = 0.7f), style = MaterialTheme.typography.titleLarge)
+                        }
+                    }
+                }
+            }
+        } else if (isLoading) {
+            KinoLoadingState("Loading folder…")
+        } else if (folderVideos.isEmpty()) {
+            KinoEmptyState("No videos found", "This folder does not contain playable videos.")
         } else {
-            LazyColumn(
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(3),
                 modifier = Modifier.fillMaxSize(),
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(2.dp),
+                horizontalArrangement = Arrangement.spacedBy(2.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
-                items(folders, key = { it.path }) { folder ->
-                    val checked = viewModel.isFolderIncluded(folder, selected)
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { viewModel.toggleFolder(folder) }
-                            .padding(horizontal = 16.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(folder.name, color = Color.White, style = MaterialTheme.typography.bodyLarge)
-                            Text(
-                                "${folder.videoCount} videos",
-                                color = Color.White.copy(alpha = 0.55f),
-                                style = MaterialTheme.typography.bodySmall,
-                            )
-                        }
-                        Checkbox(checked = checked, onCheckedChange = { viewModel.toggleFolder(folder) })
-                    }
+                items(folderVideos, key = { it.path }) { video ->
+                    KinoVideoTile(
+                        path = video.path,
+                        durationLabel = video.durationFormatted,
+                        watchedNow = false,
+                        onClick = { onVideoClick(video.path) },
+                    )
                 }
             }
         }
