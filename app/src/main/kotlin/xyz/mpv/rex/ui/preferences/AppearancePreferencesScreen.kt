@@ -68,6 +68,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.Slider
 import xyz.mpv.rex.presentation.MotionStyle
 
 @Serializable
@@ -96,6 +97,7 @@ object AppearancePreferencesScreen : Screen {
 
         val context = LocalContext.current
         var showLanguageDialog by remember { mutableStateOf(false) }
+        var showThemeBuilder by remember { mutableStateOf(false) }
 
         val pageColor = MaterialTheme.colorScheme.surfaceContainer
         val cardColor = MaterialTheme.colorScheme.surface
@@ -184,6 +186,10 @@ object AppearancePreferencesScreen : Screen {
                                         onThemeSelected = { preferences.appTheme.set(it) },
                                         modifier = Modifier.padding(vertical = 8.dp),
                                     )
+                                    TextButton(
+                                        onClick = { showThemeBuilder = true },
+                                        modifier = Modifier.padding(start = 16.dp),
+                                    ) { Text("Theme builder") }
                                     SwitchPreference(
                                         value = amoledMode,
                                         onValueChange = { preferences.amoledMode.set(it) },
@@ -462,6 +468,70 @@ object AppearancePreferencesScreen : Screen {
 
                 }
             }
+        }
+
+        if (showThemeBuilder) {
+            val saved = preferences.customThemeColors.get().split(",").mapNotNull { it.toFloatOrNull() }
+            var hues by remember(showThemeBuilder) {
+                mutableStateOf(if (saved.size == 4) saved else listOf(210f, 210f, 220f, 0f))
+            }
+            fun updateHue(index: Int, value: Float) {
+                val updated = hues.toMutableList()
+                updated[index] = value
+                hues = updated
+                preferences.customThemeColors.set(updated.joinToString(","))
+            }
+            AlertDialog(
+                onDismissRequest = { showThemeBuilder = false },
+                title = { Text("Theme builder") },
+                text = {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(max = 440.dp)
+                            .verticalScroll(rememberScrollState()),
+                    ) {
+                        Text("Live preview", style = MaterialTheme.typography.labelLarge)
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 10.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(MaterialTheme.colorScheme.surface)
+                                .padding(12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text("Kino Player", color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
+                            Text("Accent", color = MaterialTheme.colorScheme.primary)
+                        }
+                        listOf("Primary / accent", "Background hue", "Surface hue", "Text hue").forEachIndexed { index, label ->
+                            Text(label, style = MaterialTheme.typography.labelMedium)
+                            Slider(
+                                value = hues[index],
+                                onValueChange = { updateHue(index, it) },
+                                valueRange = 0f..360f,
+                            )
+                        }
+                        Text(
+                            "Changes are applied immediately and saved automatically.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                },
+                confirmButton = {
+                    TextButton(onClick = { showThemeBuilder = false }) { Text("Apply") }
+                },
+                dismissButton = {
+                    Row {
+                        TextButton(onClick = {
+                            preferences.customThemeColors.set("")
+                            hues = listOf(210f, 210f, 220f, 0f)
+                        }) { Text("Reset to preset") }
+                        TextButton(onClick = { showThemeBuilder = false }) { Text("Close") }
+                    }
+                },
+            )
         }
 
         if (showLanguageDialog) {
