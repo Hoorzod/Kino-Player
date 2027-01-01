@@ -97,6 +97,7 @@ internal fun KinoShortsProfile(
                                 else onVideoClick(path, paths)
                             },
                             onVideoLongClick = { selectedPaths = selectedPaths + it },
+                            selectedPaths = selectedPaths,
                         )
                     }
                 }
