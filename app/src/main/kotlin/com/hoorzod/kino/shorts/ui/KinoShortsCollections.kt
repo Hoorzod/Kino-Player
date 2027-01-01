@@ -73,6 +73,8 @@ internal fun KinoCollectionsContent(
     var showCreateDialog by remember { mutableStateOf(false) }
     var renameTarget by remember { mutableStateOf<KinoCollection?>(null) }
     var deleteTarget by remember { mutableStateOf<KinoCollection?>(null) }
+    var selectedCollectionIds by remember { mutableStateOf<Set<Long>>(emptySet()) }
+    var deleteSelectedConfirm by remember { mutableStateOf(false) }
 
     val openCollection = collections.firstOrNull { it.id == openCollectionId }
 
@@ -87,12 +89,50 @@ internal fun KinoCollectionsContent(
             )
         } else {
             Column(modifier = Modifier.fillMaxSize()) {
-                Text(
-                    text = "Collections",
-                    color = Color.White,
-                    style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.padding(start = 16.dp, top = 12.dp, bottom = 8.dp),
-                )
+                if (selectedCollectionIds.isEmpty()) {
+                    Text(
+                        text = "Collections",
+                        color = Color.White,
+                        style = MaterialTheme.typography.titleLarge,
+                        modifier = Modifier.padding(start = 16.dp, top = 12.dp, bottom = 8.dp),
+                    )
+                } else {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text("${selectedCollectionIds.size} selected", color = Color.White, modifier = Modifier.weight(1f))
+                        TextButton(onClick = { selectedCollectionIds = collections.map { it.id }.toSet() }) { Text("All") }
+                        TextButton(
+                            enabled = selectedCollectionIds.size == 1,
+                            onClick = {
+                                renameTarget = collections.firstOrNull { it.id in selectedCollectionIds }
+                                selectedCollectionIds = emptySet()
+                            },
+                        ) { Text("Rename") }
+                        TextButton(onClick = {
+                            scope.launch {
+                                val chosen = collections.filter { it.id in selectedCollectionIds }
+                                val exportText = buildString {
+                                    chosen.forEach { collection ->
+                                        appendLine(collection.name)
+                                        val entries = repository.collectionItems(collection.id).first()
+                                        entries.forEach { appendLine(it.path) }
+                                        appendLine()
+                                    }
+                                }
+                                val send = Intent(Intent.ACTION_SEND).apply {
+                                    type = "text/plain"
+                                    putExtra(Intent.EXTRA_SUBJECT, "Kino collections")
+                                    putExtra(Intent.EXTRA_TEXT, exportText)
+                                }
+                                context.startActivity(Intent.createChooser(send, "Export collections"))
+                            }
+                        }) { Text("Export") }
+                        TextButton(onClick = { deleteSelectedConfirm = true }) { Text("Delete") }
+                        TextButton(onClick = { selectedCollectionIds = emptySet() }) { Text("Close") }
+                    }
+                }
                 LazyVerticalGrid(
                     columns = GridCells.Fixed(3),
                     modifier = Modifier.fillMaxSize(),
@@ -106,7 +146,13 @@ internal fun KinoCollectionsContent(
                     items(collections, key = { it.id }) { collection ->
                         KinoCollectionTile(
                             collection = collection,
-                            onClick = { openCollectionId = collection.id },
+                            selected = collection.id in selectedCollectionIds,
+                            onClick = {
+                                if (selectedCollectionIds.isNotEmpty()) {
+                                    selectedCollectionIds = if (collection.id in selectedCollectionIds) selectedCollectionIds - collection.id else selectedCollectionIds + collection.id
+                                } else openCollectionId = collection.id
+                            },
+                            onLongClick = { selectedCollectionIds = selectedCollectionIds + collection.id },
                             onRename = { renameTarget = collection },
                             onDelete = { deleteTarget = collection },
                             onExport = {
@@ -145,6 +191,21 @@ internal fun KinoCollectionsContent(
                 }
             }
         }
+    }
+
+    if (deleteSelectedConfirm) {
+        KinoConfirmDialog(
+            title = "Delete selected collections?",
+            message = "${selectedCollectionIds.size} collections will be deleted. The videos themselves stay on your device.",
+            confirmLabel = "Delete",
+            onDismiss = { deleteSelectedConfirm = false },
+            onConfirm = {
+                deleteSelectedConfirm = false
+                val ids = selectedCollectionIds
+                selectedCollectionIds = emptySet()
+                scope.launch { ids.forEach { repository.deleteCollection(it) } }
+            },
+        )
     }
 
     if (showCreateDialog) {
@@ -189,7 +250,9 @@ internal fun KinoCollectionsContent(
 @Composable
 private fun KinoCollectionTile(
     collection: KinoCollection,
+    selected: Boolean,
     onClick: () -> Unit,
+    onLongClick: () -> Unit,
     onRename: () -> Unit,
     onDelete: () -> Unit,
     onExport: () -> Unit,
@@ -204,7 +267,7 @@ private fun KinoCollectionTile(
                     .clip(RoundedCornerShape(10.dp))
                     .combinedClickable(
                         onClick = onClick,
-                        onLongClick = { menuExpanded = true },
+                        onLongClick = onLongClick,
                     )
                     .semantics {
                         contentDescription =
@@ -228,6 +291,14 @@ private fun KinoCollectionTile(
                             tint = Color.White.copy(alpha = 0.4f),
                         )
                     }
+                }
+            }
+            if (selected) {
+                Box(
+                    modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.primary.copy(alpha = 0.22f)),
+                    contentAlignment = Alignment.TopEnd,
+                ) {
+                    Text("✓", color = Color.White, modifier = Modifier.padding(8.dp))
                 }
             }
             DropdownMenu(
