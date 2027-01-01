@@ -504,7 +504,7 @@ object WebShareHtmlTemplate {
 
           ${if (multipleFiles) """
             <div class="bulk-action">
-              <a href="/download-all$querySuffix" class="btn btn-primary" download="REX_Player_shared_files.zip">
+              <a href="/download-all$querySuffix" class="btn btn-primary" download="Kino_Player_shared_files.zip">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <polyline points="21 8 21 21 3 21 3 8"></polyline>
                   <rect x="1" y="3" width="22" height="5"></rect>
