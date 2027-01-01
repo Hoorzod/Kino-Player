@@ -30,6 +30,7 @@ import xyz.mpv.rex.ui.browser.MainScreen
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -52,7 +53,7 @@ internal fun KinoShortsHome(
     val lastWatchedPath by viewModel.lastWatchedPath.collectAsState()
     val gridState = rememberLazyGridState()
     val scope = rememberCoroutineScope()
-    val watchedIndex = videos.indexOfFirst { it.path == lastWatchedPath }
+    val watchedIndex = sortedVideos.indexOfFirst { it.path == lastWatchedPath }
     val sortedVideos = viewModel.sortedVideos(videos)
     val columns by viewModel.gridColumns.collectAsState()
     var sortMenuOpen by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
