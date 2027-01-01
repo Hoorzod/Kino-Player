@@ -54,16 +54,29 @@ jobs:
           SRC="$RELEASE_DIR/app-arm64-v8a-release-unsigned.apk"
           test -f "$SRC"
           printf '%s' "$SIGNING_KEYSTORE" | base64 -d > release.keystore
-          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          BUILD_TOOLS="$(dirname "$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)")"
+          APKSIGNER="$BUILD_TOOLS/apksigner"
+          ZIPALIGN="$BUILD_TOOLS/zipalign"
+          AAPT="$BUILD_TOOLS/aapt"
           mkdir -p output
+          ALIGNED="output/aligned.apk"
           DST="output/Kino-Player-arm64-v8a-${SHORT_SHA}.apk"
+          "$ZIPALIGN" -f -p 4 "$SRC" "$ALIGNED"
+          "$ZIPALIGN" -c -v 4 "$ALIGNED"
           "$APKSIGNER" sign --ks release.keystore \
             --ks-key-alias "$SIGNING_KEY_ALIAS" \
             --ks-pass "pass:$SIGNING_STORE_PASSWORD" \
             --key-pass "pass:$KEY_PASSWORD" \
-            --out "$DST" "$SRC"
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --out "$DST" "$ALIGNED"
           "$APKSIGNER" verify --verbose --print-certs "$DST"
+          "$AAPT" dump badging "$DST" | tee output/apk-metadata.txt
+          grep -q "package: name='com.hoorzod.kino'" output/apk-metadata.txt
+          grep -q "native-code: 'arm64-v8a'" output/apk-metadata.txt
           sha256sum "$DST" | tee output/SHA256SUMS.txt
+          rm -f "$ALIGNED" output/apk-metadata.txt
           rm -f release.keystore
 
       - name: Publish direct APK download
