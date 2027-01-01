@@ -412,6 +412,7 @@ fun resolveColorScheme(
     useDarkTheme: Boolean,
     isAmoled: Boolean,
     context: android.content.Context,
+    customThemeColors: String = "",
 ): ColorScheme {
     val baseScheme = when {
         appTheme.isDynamic && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
@@ -424,11 +425,35 @@ fun resolveColorScheme(
         else -> appTheme.getLightColorScheme()
     }
 
-    return if (isAmoled) {
-        baseScheme.toAmoledElevationScheme()
-    } else {
-        baseScheme
-    }
+    val customValues = customThemeColors.split(",").mapNotNull { it.toFloatOrNull() }
+    val themedScheme = if (customValues.size == 4) {
+        val primary = androidx.compose.ui.graphics.Color.hsv(customValues[0].coerceIn(0f, 360f), 0.68f, 0.88f)
+        val background = androidx.compose.ui.graphics.Color.hsv(
+            customValues[1].coerceIn(0f, 360f), 0.16f, if (useDarkTheme) 0.105f else 0.97f
+        )
+        val surface = androidx.compose.ui.graphics.Color.hsv(
+            customValues[2].coerceIn(0f, 360f), 0.12f, if (useDarkTheme) 0.16f else 1f
+        )
+        val foreground = androidx.compose.ui.graphics.Color.hsv(
+            customValues[3].coerceIn(0f, 360f), 0.08f, if (useDarkTheme) 0.94f else 0.12f
+        )
+        baseScheme.copy(
+            primary = primary,
+            onPrimary = androidx.compose.ui.graphics.Color.White,
+            secondary = primary,
+            onSecondary = androidx.compose.ui.graphics.Color.White,
+            background = background,
+            surface = surface,
+            surfaceContainer = surface,
+            surfaceContainerLow = background,
+            surfaceContainerHigh = surface,
+            onBackground = foreground,
+            onSurface = foreground,
+            onSurfaceVariant = foreground.copy(alpha = 0.72f),
+        )
+    } else baseScheme
+
+    return if (isAmoled) themedScheme.toAmoledElevationScheme() else themedScheme
 }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -439,6 +464,7 @@ fun MpvexTheme(content: @Composable () -> Unit) {
   val amoledMode by preferences.amoledMode.collectAsState()
   val appTheme by preferences.appTheme.collectAsState()
   val themePreset by preferences.themePreset.collectAsState()
+  val customThemeColors by preferences.customThemeColors.collectAsState()
   val useSystemFont by preferences.useSystemFont.collectAsState()
   val darkTheme = isSystemInDarkTheme()
   val context = LocalContext.current
@@ -456,6 +482,7 @@ fun MpvexTheme(content: @Composable () -> Unit) {
         useDarkTheme = useDarkTheme,
         isAmoled = isAmoled,
         context = context,
+        customThemeColors = customThemeColors,
     )
 
     // Provide theme transition state first, OUTSIDE MaterialTheme
@@ -485,6 +512,7 @@ fun MpvexPlayerTheme(content: @Composable () -> Unit) {
     val amoledMode by preferences.amoledMode.collectAsState()
     val appTheme by preferences.appTheme.collectAsState()
     val themePreset by preferences.themePreset.collectAsState()
+    val customThemeColors by preferences.customThemeColors.collectAsState()
     val useSystemFont by preferences.useSystemFont.collectAsState()
     val darkTheme = isSystemInDarkTheme()
     val context = LocalContext.current
