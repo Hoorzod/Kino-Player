@@ -59,6 +59,9 @@ interface KinoCollectionDao {
   @Insert(onConflict = OnConflictStrategy.IGNORE)
   suspend fun insertItem(item: KinoCollectionItemEntity): Long
 
+  @Query("UPDATE kino_shorts_collection_items SET path = :newPath WHERE path = :oldPath")
+  suspend fun updateItemPath(oldPath: String, newPath: String): Int
+
   /** Returns the number of rows deleted (0 when the item was not present). */
   @Query("DELETE FROM kino_shorts_collection_items WHERE collectionId = :collectionId AND path = :path")
   suspend fun deleteItem(collectionId: Long, path: String): Int
