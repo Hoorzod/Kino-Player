@@ -415,11 +415,11 @@ fun resolveColorScheme(
     customThemeColors: String = "",
 ): ColorScheme {
     val baseScheme = when {
-        appTheme.isDynamic && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            if (useDarkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
         themePreset.isNotEmpty() && themePreset != "Default" -> {
             getPresetColorScheme(name = themePreset, darkTheme = useDarkTheme)
+        }
+        appTheme.isDynamic && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
+            if (useDarkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         }
         useDarkTheme -> appTheme.getDarkColorScheme()
         else -> appTheme.getLightColorScheme()
