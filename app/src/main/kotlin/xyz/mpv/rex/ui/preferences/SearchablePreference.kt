@@ -20,6 +20,10 @@ data class SearchablePreference(
     val targetIndex: Int = 0,
 ) {
     val keywordsString: String by lazy { keywords.joinToString(" ") }
+
+    /** Stable identity for deduplicating the settings index by preference key. */
+    val preferenceKey: String
+        get() = titleRes?.let { "res:$it" } ?: "title:${title.orEmpty().trim().lowercase()}"
 }
 
 /**
@@ -1499,7 +1503,7 @@ object SearchablePreferences {
                 screen = AboutScreen,
                 targetIndex = 0,
             ))
-        }
+        }.distinctBy { it.preferenceKey }
     }
 
     /**
@@ -1550,6 +1554,7 @@ object SearchablePreferences {
                 .thenBy { it.titleLength }
         )
         .map { it.preference }
+        .distinctBy { it.preferenceKey }
     }
 
     private fun hasMultipleTokens(query: String): Boolean {
