@@ -16,6 +16,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Sort
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.runtime.Composable
@@ -50,7 +54,7 @@ internal fun KinoShortsFolders(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (currentFolder != null) {
-                TextButton(onClick = { sortMenuOpen = true }) { Text("Sort") }
+                IconButton(onClick = { sortMenuOpen = true }) { Icon(Icons.Filled.Sort, contentDescription = "Sort", tint = Color.White) }
                 DropdownMenu(expanded = sortMenuOpen, onDismissRequest = { sortMenuOpen = false }) {
                     listOf("name_asc" to "Name ↑", "name_desc" to "Name ↓", "date_asc" to "Date ↑", "date_desc" to "Date ↓", "size_asc" to "Size ↑", "size_desc" to "Size ↓", "duration_asc" to "Duration ↑", "duration_desc" to "Duration ↓").forEach { (value, label) ->
                         DropdownMenuItem(text = { Text(label) }, onClick = { viewModel.setSortMode(value); sortMenuOpen = false })
