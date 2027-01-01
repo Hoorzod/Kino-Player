@@ -27,6 +27,8 @@ class AppearancePreferences(
   val appTheme = preferenceStore.getEnum("app_theme", AppTheme.Default)
   val navigationMotionStyle = preferenceStore.getEnum("navigation_motion_style", MotionStyle.ExpressiveParallax)
   val themePreset = preferenceStore.getString("theme_preset", "Default")
+  /** Four comma-separated hue values for the optional custom Material 3 color scheme. */
+  val customThemeColors = preferenceStore.getString("custom_theme_colors", "")
   val settingsBadgeShape = preferenceStore.getString("settings_badge_shape", "SQUIRCLE")
   val appLanguage = preferenceStore.getString("app_language", "")
   val onboardingCompleted = preferenceStore.getBoolean("onboarding_completed", false)
