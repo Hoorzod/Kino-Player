@@ -163,22 +163,31 @@ internal fun KinoFileSelectionActions(
                         destinationDialog = false
                         scope.launch {
                             val failed = withContext(Dispatchers.IO) {
-                                selectedPaths.toList().count { sourcePath ->
+                                var failureCount = 0
+                                for (sourcePath in selectedPaths) {
                                     val source = File(sourcePath)
                                     val target = File(targetDirectory, source.name)
-                                    if (!source.exists() || target.exists()) return@count true
-                                    val copied = runCatching { source.copyTo(target, overwrite = false).setLastModified(source.lastModified()) }.isSuccess
-                                    if (!copied) return@count true
+                                    if (!source.exists() || target.exists()) {
+                                        failureCount++
+                                        continue
+                                    }
+                                    val copied = runCatching {
+                                        source.copyTo(target, overwrite = false).setLastModified(source.lastModified())
+                                    }.isSuccess
+                                    if (!copied) {
+                                        failureCount++
+                                        continue
+                                    }
                                     if (moveAfterCopy) {
                                         if (runCatching { source.delete() }.getOrDefault(false)) {
                                             repository.updateVideoPath(source.absolutePath, target.absolutePath)
-                                            false
                                         } else {
                                             runCatching { target.delete() }
-                                            true
+                                            failureCount++
                                         }
-                                    } else false
+                                    }
                                 }
+                                failureCount
                             }
                             onSelectionChange(emptySet())
                             onRefresh()
