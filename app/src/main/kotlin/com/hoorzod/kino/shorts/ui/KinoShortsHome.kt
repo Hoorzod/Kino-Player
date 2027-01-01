@@ -1,5 +1,6 @@
 package com.hoorzod.kino.shorts.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -39,6 +40,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import org.koin.compose.koinInject
+import com.hoorzod.kino.shorts.data.KinoShortsRepository
+import java.io.File
 
 /**
  * Shorts Home landing: a 3-column grid of discovered shorts, with a
@@ -50,6 +58,7 @@ internal fun KinoShortsHome(
     onVideoClick: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val repository = koinInject<KinoShortsRepository>()
     val videos by viewModel.videos.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
     val lastWatchedPath by viewModel.lastWatchedPath.collectAsState()
@@ -58,7 +67,9 @@ internal fun KinoShortsHome(
     val orderedVideos = viewModel.sortVideosForDisplay(videos)
     val watchedIndex = orderedVideos.indexOfFirst { it.path == lastWatchedPath }
     val columns by viewModel.gridColumns.collectAsState()
-    var sortMenuOpen by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    var sortMenuOpen by remember { mutableStateOf(false) }
+    var selectedPaths by remember { mutableStateOf<Set<String>>(emptySet()) }
+    BackHandler(enabled = selectedPaths.isNotEmpty()) { selectedPaths = emptySet() }
 
     Column(modifier = modifier.fillMaxSize()) {
         Row(
