@@ -46,6 +46,8 @@ internal fun KinoShortsFolders(
     val orderedFolderVideos = viewModel.sortVideosForDisplay(folderVideos)
     val duplicateFolderNames = folders.groupingBy { it.name.lowercase() }.eachCount().filterValues { it > 1 }.keys
     var sortMenuOpen by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    var selectedPaths by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<Set<String>>(emptySet()) }
+    BackHandler(enabled = selectedPaths.isNotEmpty()) { selectedPaths = emptySet() }
 
     BackHandler(enabled = currentFolder != null) { viewModel.closeFolder() }
 
@@ -54,7 +56,11 @@ internal fun KinoShortsFolders(
             modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Column(modifier = Modifier.weight(1f)) {
+            if (selectedPaths.isNotEmpty()) {
+                Text(selectedPaths.size.toString() + " selected", color = Color.White, modifier = Modifier.weight(1f))
+                TextButton(onClick = { selectedPaths = orderedFolderVideos.map { it.path }.toSet() }) { Text("Select all") }
+                TextButton(onClick = { selectedPaths = emptySet() }) { Text("Close") }
+            } else Column(modifier = Modifier.weight(1f)) {
                 Text(
                     currentFolder?.name ?: "Folders",
                     color = Color.White,
@@ -132,7 +138,12 @@ internal fun KinoShortsFolders(
                         path = video.path,
                         durationLabel = video.durationFormatted,
                         watchedNow = false,
-                        onClick = { onVideoClick(video.path) },
+                        onClick = {
+                            if (selectedPaths.isNotEmpty()) selectedPaths =
+                                if (video.path in selectedPaths) selectedPaths - video.path else selectedPaths + video.path
+                            else onVideoClick(video.path)
+                        },
+                        onLongClick = { selectedPaths = selectedPaths + video.path },
                     )
                 }
             }
