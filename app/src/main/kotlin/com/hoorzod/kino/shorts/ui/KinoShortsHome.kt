@@ -135,6 +135,7 @@ internal fun KinoShortsHome(
                             path = video.path,
                             durationLabel = video.durationFormatted,
                             watchedNow = video.path == lastWatchedPath,
+                            selected = video.path in selectedPaths,
                             onClick = {
                                 if (selectedPaths.isNotEmpty()) {
                                     selectedPaths = if (video.path in selectedPaths) selectedPaths - video.path else selectedPaths + video.path
