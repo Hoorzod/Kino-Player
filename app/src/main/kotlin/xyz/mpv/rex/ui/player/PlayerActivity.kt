@@ -1200,10 +1200,10 @@ class PlayerActivity :
     generation: Long,
   ) {
     if (!ytDlClient.isAddonInstalled()) {
-      Log.w(TAG, "YouTube playlist URL requires REX Ytdlp, but addon is not installed: $playlistUrl")
+      Log.w(TAG, "YouTube playlist URL requires Kino Ytdlp, but addon is not installed: $playlistUrl")
       android.widget.Toast.makeText(
         this,
-        "REX Ytdlp required to play YouTube and web video links",
+        "Kino Ytdlp required to play YouTube and web video links",
         android.widget.Toast.LENGTH_LONG
       ).show()
       viewModel.onFileLoaded(0.0)
@@ -1289,10 +1289,10 @@ class PlayerActivity :
     sourceUri: Uri? = null,
   ) {
     if (!ytDlClient.isAddonInstalled()) {
-      Log.w(TAG, "Web stream URL requires REX Ytdlp, but addon is not installed: $playableUri")
+      Log.w(TAG, "Web stream URL requires Kino Ytdlp, but addon is not installed: $playableUri")
       android.widget.Toast.makeText(
         this,
-        "REX Ytdlp required to play YouTube and web video links",
+        "Kino Ytdlp required to play YouTube and web video links",
         android.widget.Toast.LENGTH_LONG
       ).show()
       viewModel.onFileLoaded(0.0)
@@ -1305,7 +1305,7 @@ class PlayerActivity :
     runCatching { MPVLib.setPropertyString("idle", "yes") }
 
     lifecycleScope.launch {
-      Log.d(TAG, "Resolving web stream URL via REX Ytdlp: $playableUri")
+      Log.d(TAG, "Resolving web stream URL via Kino Ytdlp: $playableUri")
       val mpvYtdlConfig = ytdlPreferences.getMpvYtdlConfig()
       val extractionOptions = ytdlPreferences.buildExtractionOptions(mpvYtdlConfig)
       val resolved = ytDlClient.resolveStream(playableUri, extractionOptions)
