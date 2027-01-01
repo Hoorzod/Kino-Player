@@ -178,8 +178,8 @@ private fun KinoShortsBottomBar(
     modifier: Modifier = Modifier,
 ) {
     val items = listOf(
-        KinoShortsTab.Home,
         KinoShortsTab.Folders,
+        KinoShortsTab.Home,
         null,
         KinoShortsTab.Collection,
         KinoShortsTab.Profile,
