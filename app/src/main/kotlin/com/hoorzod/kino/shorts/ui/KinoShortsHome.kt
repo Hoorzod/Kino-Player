@@ -32,6 +32,8 @@ import androidx.compose.material.icons.filled.Menu
 import xyz.mpv.rex.ui.browser.MainScreen
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.rememberCoroutineScope
@@ -40,13 +42,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.getValue
-import org.koin.compose.koinInject
-import com.hoorzod.kino.shorts.data.KinoShortsRepository
-import java.io.File
 
 /**
  * Shorts Home landing: a 3-column grid of discovered shorts, with a
