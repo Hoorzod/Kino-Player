@@ -157,6 +157,7 @@ internal fun KinoVideoTile(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     durationLabel: String? = null,
+    watchedNow: Boolean = false,
     onLongClick: (() -> Unit)? = null,
 ) {
     Box(
@@ -169,6 +170,22 @@ internal fun KinoVideoTile(
             .semantics { contentDescription = kinoDisplayName(path) },
     ) {
         KinoVideoThumbnail(path = path, modifier = Modifier.fillMaxSize())
+        if (watchedNow) {
+            // Dark transparent wash + label marking the last played video.
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.Black.copy(alpha = 0.55f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = "Watched Now",
+                    color = Color.White,
+                    fontSize = 13.sp,
+                    style = MaterialTheme.typography.labelLarge,
+                )
+            }
+        }
         Box(
             modifier = Modifier
                 .align(Alignment.BottomStart)
