@@ -36,6 +36,20 @@ jobs:
           java-version: '17'
           cache: gradle
 
+      - name: Validate signing secrets
+        shell: bash
+        env:
+          SIGNING_KEYSTORE: ${{ secrets.SIGNING_KEYSTORE }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "$SIGNING_KEYSTORE"
+          test -n "$SIGNING_KEY_ALIAS"
+          test -n "$SIGNING_STORE_PASSWORD"
+          test -n "$KEY_PASSWORD"
+
       - name: Build ARM64 release
         run: |
           chmod +x ./gradlew
