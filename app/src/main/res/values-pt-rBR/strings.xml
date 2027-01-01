@@ -785,7 +785,7 @@
     <string name="pref_category_playback_controls">Reprodução e controles</string>
     <string name="pref_category_file_management">Gerenciamento de arquivos</string>
     <string name="pref_category_media_settings">Configurações de mídia</string>
-    <string name="pref_category_rexshorts">Shorts Rex</string>
+    <string name="pref_category_rexshorts">KinoShorts</string>
     <string name="pref_category_rexshorts_settings">Configurações de KinoShorts</string>
     <string name="pref_category_rexshorts_settings_desc">Gerenciar ativar/desativar, embaralhar e conteúdo bloqueado</string>
     <string name="pref_category_advanced_about">Avançado e Sobre</string>
