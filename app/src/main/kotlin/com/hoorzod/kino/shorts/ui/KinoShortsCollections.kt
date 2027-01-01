@@ -76,6 +76,7 @@ internal fun KinoCollectionsContent(
     var selectedCollectionIds by remember { mutableStateOf<Set<Long>>(emptySet()) }
     var deleteSelectedConfirm by remember { mutableStateOf(false) }
 
+    BackHandler(enabled = selectedCollectionIds.isNotEmpty()) { selectedCollectionIds = emptySet() }
     val openCollection = collections.firstOrNull { it.id == openCollectionId }
 
     Box(modifier = modifier.fillMaxSize()) {
