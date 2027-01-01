@@ -74,12 +74,21 @@ class ShortsViewModel(
         restrictedPaths: List<String>? = null,
     ) {
         val restrictedSet = restrictedPaths?.toSet()
-        if (!forceRefresh && _shorts.value.isNotEmpty() &&
-            currentLoadedBlockedOnly == blockedOnly &&
-            currentRestrictedPaths == restrictedSet &&
-            initialVideoPath == null
-        ) {
-            return
+        val sameFeed = currentLoadedBlockedOnly == blockedOnly && currentRestrictedPaths == restrictedSet
+        if (!forceRefresh && sameFeed && _shorts.value.isNotEmpty()) {
+            if (initialVideoPath == null) return
+            if (discoveryComplete && !blockedOnly && restrictedSet == null) {
+                val pinned = _shorts.value.firstOrNull { it.path == initialVideoPath }
+                    ?: runCatching {
+                        val file = java.io.File(initialVideoPath)
+                        if (file.isFile) kinoVideoFromPath(initialVideoPath) else null
+                    }.getOrNull()
+                if (pinned != null) {
+                    _shorts.value = listOf(pinned) + _shorts.value.filterNot { it.path == initialVideoPath }
+                    _totalShortsCount.value = _shorts.value.size
+                }
+                return
+            }
         }
 
         loadJob?.cancel()
@@ -87,9 +96,17 @@ class ShortsViewModel(
             _isLoading.value = true
             currentLoadedBlockedOnly = blockedOnly
             currentRestrictedPaths = restrictedSet
-            _shorts.value = emptyList()
-            _totalShortsCount.value = 0
-            pendingInitialVideo = null
+            val startVideo = if (!blockedOnly && restrictedSet == null && initialVideoPath != null) {
+                runCatching {
+                    val file = java.io.File(initialVideoPath)
+                    if (file.isFile) kinoVideoFromPath(initialVideoPath) else null
+                }.getOrNull()
+            } else null
+            pendingInitialVideo = startVideo
+            _shorts.value = startVideo?.let { listOf(it) } ?: emptyList()
+            _totalShortsCount.value = _shorts.value.size
+            _isLoading.value = startVideo == null
+            discoveryComplete = false
 
             if (forceRefresh) {
                 browserPreferences.lastWatchedShortPath.set("")
@@ -131,15 +148,17 @@ class ShortsViewModel(
                         _isLoading.value = false
                     }
 
-                    // Honor an explicit start video: hold it back until the rest of the
-                    // feed is known so it can be guaranteed to occupy page 0.
+                    // The tapped video is already visible at page 0. Replace its
+                    // lightweight seed with discovered metadata, and never add it twice.
                     if (initialVideoPath != null && video.path == initialVideoPath) {
                         pendingInitialVideo = video
+                        _shorts.value = withInitialFirst(received)
+                        _totalShortsCount.value = received.size + 1
                         return@collect
                     }
-                    received.add(video)
+                    if (received.none { it.path == video.path }) received.add(video)
                     _shorts.value = withInitialFirst(received)
-                    _totalShortsCount.value = received.size
+                    _totalShortsCount.value = received.size + if (pendingInitialVideo != null) 1 else 0
                 }
 
                 // Discovery done: pin the requested video to the front, then interleave
@@ -153,6 +172,7 @@ class ShortsViewModel(
                 }
                 _shorts.value = ordered
                 _totalShortsCount.value = ordered.size
+                discoveryComplete = true
             } finally {
                 _isLoading.value = false
             }
@@ -160,6 +180,7 @@ class ShortsViewModel(
     }
 
     private var pendingInitialVideo: Video? = null
+    private var discoveryComplete: Boolean = false
 
     /**
      * Keeps the requested start video in front while more discoveries land, so the
@@ -304,7 +325,7 @@ class ShortsViewModel(
     }
 
     suspend fun getThumbnail(video: Video): Bitmap? {
-        return thumbnailRepository.getThumbnail(video, 1080, 1920, forceFirstFrame = true)
+        return thumbnailRepository.getThumbnail(video, 540, 960, forceFirstFrame = true)
     }
 
     fun syncPlaybackSpeed() {
