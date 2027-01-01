@@ -30,6 +30,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import org.koin.compose.koinInject
+import com.hoorzod.kino.shorts.data.KinoShortsRepository
 
 /** Browse folders and open their videos. */
 @Composable
@@ -38,6 +40,7 @@ internal fun KinoShortsFolders(
     onVideoClick: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val repository = koinInject<KinoShortsRepository>()
     val folders by viewModel.folders.collectAsState()
     val currentFolder by viewModel.currentFolder.collectAsState()
     val folderVideos by viewModel.folderVideos.collectAsState()
@@ -49,7 +52,7 @@ internal fun KinoShortsFolders(
     var selectedPaths by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<Set<String>>(emptySet()) }
     BackHandler(enabled = selectedPaths.isNotEmpty()) { selectedPaths = emptySet() }
 
-    BackHandler(enabled = currentFolder != null) { viewModel.closeFolder() }
+    BackHandler(enabled = currentFolder != null && selectedPaths.isEmpty()) { viewModel.closeFolder() }
 
     Column(modifier = modifier.fillMaxSize()) {
         Row(
@@ -57,9 +60,13 @@ internal fun KinoShortsFolders(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (selectedPaths.isNotEmpty()) {
-                Text(selectedPaths.size.toString() + " selected", color = Color.White, modifier = Modifier.weight(1f))
-                TextButton(onClick = { selectedPaths = orderedFolderVideos.map { it.path }.toSet() }) { Text("Select all") }
-                TextButton(onClick = { selectedPaths = emptySet() }) { Text("Close") }
+                KinoFileSelectionActions(
+                    selectedPaths = selectedPaths,
+                    allPaths = orderedFolderVideos.map { it.path },
+                    repository = repository,
+                    onSelectionChange = { selectedPaths = it },
+                    onRefresh = { viewModel.refresh() },
+                )
             } else Column(modifier = Modifier.weight(1f)) {
                 Text(
                     currentFolder?.name ?: "Folders",
