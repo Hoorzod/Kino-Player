@@ -22,7 +22,7 @@
     <string name="pref_appearance_category_bottom_nav">底部導覽分頁</string>
     <string name="pref_appearance_tab_home_title">首頁 / 檔案</string>
     <string name="pref_appearance_tab_home_summary">顯示本機資料夾與檔案瀏覽器</string>
-    <string name="pref_appearance_tab_shorts_title">RexShorts</string>
+    <string name="pref_appearance_tab_shorts_title">KinoShorts</string>
     <string name="pref_appearance_tab_shorts_summary">切換高節奏直向短片動態</string>
     <string name="pref_appearance_tab_you_title">「個人中心」分頁</string>
     <string name="pref_appearance_tab_you_summary">將「最近播放」與「播放清單」合併為單一分頁</string>
@@ -442,11 +442,6 @@
     <string name="pref_about_donate_paypal">PayPal</string>
     <string name="pref_about_donate_paypal_summary">在 PayPal 上支持開發者</string>
     <string name="pref_about_donate_upi">UPI</string>
-    <string name="pref_about_telegram_title">Telegram</string>
-    <string name="pref_about_telegram_channel">Telegram 頻道</string>
-    <string name="pref_about_telegram_channel_summary">加入我們的頻道以取得更新與最新消息</string>
-    <string name="pref_about_telegram_group">Telegram 聊天群組</string>
-    <string name="pref_about_telegram_group_summary">與社群成員交流討論</string>
     <string name="player_sheets_add_ext_sub">新增外部字幕</string>
     <string name="player_sheets_add_ext_audio">新增外部音軌</string>
     <string name="player_sheets_tracks_off">關閉</string>
@@ -992,13 +987,7 @@
     <string name="pref_pins_isolate_title">依檢視模式分開釘選</string>
     <string name="pref_pins_isolate_summary">為樹狀檢視與資料夾檢視各自保留獨立的釘選資料夾與檔案。關閉時，兩種檢視會共用相同的釘選項目。</string>
     <string name="drag_to_reorder">拖曳以重新排序</string>
-    <string name="community_links">社群連結</string>
-    <string name="community_hub">社群中心</string>
     <string name="connect_social_media">透過社群媒體與我們聯繫</string>
-    <string name="community_already_joined">已經加入</string>
-    <string name="community_never_show_again">不再顯示</string>
-    <string name="community_not_now">稍後再說</string>
-    <string name="community_already_joined_message">您也可以在「偏好設定 → 關於」中找到這些社群連結。</string>
 
     <!-- Sort Dialog Strings -->
     <string name="sort_and_view_options">排序與檢視選項</string>
@@ -1009,13 +998,13 @@
     <string name="pref_category_playback_controls">播放與控制</string>
     <string name="pref_category_file_management">檔案管理</string>
     <string name="pref_category_media_settings">媒體設定</string>
-    <string name="pref_category_rexshorts">RexShorts</string>
-    <string name="pref_category_rexshorts_settings">RexShorts 設定</string>
+    <string name="pref_category_rexshorts">KinoShorts</string>
+    <string name="pref_category_rexshorts_settings">KinoShorts 設定</string>
     <string name="pref_category_rexshorts_settings_desc">管理啟用/停用、隨機播放與已封鎖內容</string>
     <string name="pref_category_advanced_about">進階與關於</string>
 
     <!-- Shorts preference screen -->
-    <string name="pref_enable_rexshorts">啟用 RexShorts</string>
+    <string name="pref_enable_rexshorts">啟用 KinoShorts</string>
     <string name="pref_enable_rexshorts_summary">在底部導覽列顯示短片分頁</string>
     <string name="pref_auto_swipe_shorts">自動滑動至下一部短片</string>
     <string name="pref_auto_swipe_shorts_summary">目前短片播放結束時自動滑動至下一部</string>
@@ -1136,7 +1125,7 @@
     <string name="video_quality">影片畫質</string>
     <string name="video_quality_auto">自動</string>
     <string name="video_quality_not_available">此媒體沒有可用的串流畫質</string>
-    <string name="video_quality_addon_outdated">請更新 REX Ytdlp 隨附應用程式以啟用畫質切換</string>
+    <string name="video_quality_addon_outdated">請更新 Kino Ytdlp 隨附應用程式以啟用畫質切換</string>
     <string name="video_quality_set_as_default">將「%1$s」設為預設</string>
     <string name="video_quality_default_saved">預設畫質已設為 %1$s</string>
     <string name="timer_start">開始計時</string>
