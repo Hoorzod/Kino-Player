@@ -67,11 +67,17 @@ jobs:
             --ks-key-alias "$SIGNING_KEY_ALIAS" \
             --ks-pass "pass:$SIGNING_STORE_PASSWORD" \
             --key-pass "pass:$KEY_PASSWORD" \
+            --min-sdk-version 23 \
             --v1-signing-enabled true \
             --v2-signing-enabled true \
             --v3-signing-enabled true \
             --out "$DST" "$ALIGNED"
-          "$APKSIGNER" verify --verbose --print-certs "$DST"
+          VERIFY_OUTPUT="$("$APKSIGNER" verify --min-sdk-version 23 --verbose --print-certs "$DST" 2>&1)"
+          printf '%s\n' "$VERIFY_OUTPUT"
+          grep -q "Verified using v1 scheme (JAR signing): true" <<< "$VERIFY_OUTPUT"
+          grep -q "Verified using v2 scheme (APK Signature Scheme v2): true" <<< "$VERIFY_OUTPUT"
+          grep -q "Verified using v3 scheme (APK Signature Scheme v3): true" <<< "$VERIFY_OUTPUT"
+          grep -q "certificate SHA-256 digest: d93bee0cccfd95a71bc004a04b14713561f04c20cc59dfd28f781d3fa0f30f80" <<< "$VERIFY_OUTPUT"
           "$AAPT" dump badging "$DST" | tee output/apk-metadata.txt
           grep -q "package: name='com.hoorzod.kino'" output/apk-metadata.txt
           grep -q "native-code: 'arm64-v8a'" output/apk-metadata.txt
