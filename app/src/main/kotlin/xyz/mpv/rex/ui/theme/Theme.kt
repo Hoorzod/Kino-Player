@@ -572,6 +572,7 @@ fun MpvexShortsTheme(content: @Composable () -> Unit) {
     val preferences = koinInject<AppearancePreferences>()
     val appTheme by preferences.appTheme.collectAsState()
     val themePreset by preferences.themePreset.collectAsState()
+    val customThemeColors by preferences.customThemeColors.collectAsState()
     val context = LocalContext.current
     val colorScheme = resolveColorScheme(
         appTheme = appTheme,
@@ -579,6 +580,7 @@ fun MpvexShortsTheme(content: @Composable () -> Unit) {
         useDarkTheme = true,
         isAmoled = true,
         context = context,
+        customThemeColors = customThemeColors,
     )
     MaterialTheme(
         colorScheme = colorScheme,
