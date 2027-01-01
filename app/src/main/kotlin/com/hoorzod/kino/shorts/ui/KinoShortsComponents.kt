@@ -158,6 +158,7 @@ internal fun KinoVideoTile(
     modifier: Modifier = Modifier,
     durationLabel: String? = null,
     watchedNow: Boolean = false,
+    selected: Boolean = false,
     onLongClick: (() -> Unit)? = null,
 ) {
     Box(
@@ -170,6 +171,14 @@ internal fun KinoVideoTile(
             .semantics { contentDescription = kinoDisplayName(path) },
     ) {
         KinoVideoThumbnail(path = path, modifier = Modifier.fillMaxSize())
+        if (selected) {
+            Box(
+                modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.32f)),
+                contentAlignment = Alignment.TopEnd,
+            ) {
+                Text("✓", color = Color.White, fontSize = 20.sp, modifier = Modifier.padding(7.dp))
+            }
+        }
         if (watchedNow) {
             // Dark transparent wash + label marking the last played video.
             Box(
@@ -225,6 +234,7 @@ internal fun KinoVideoGrid(
     onVideoClick: (String) -> Unit,
     modifier: Modifier = Modifier,
     onVideoLongClick: ((String) -> Unit)? = null,
+    selectedPaths: Set<String> = emptySet(),
 ) {
     LazyVerticalGrid(
         columns = GridCells.Fixed(3),
@@ -236,6 +246,7 @@ internal fun KinoVideoGrid(
         items(paths, key = { it }) { path ->
             KinoVideoTile(
                 path = path,
+                selected = path in selectedPaths,
                 onClick = { onVideoClick(path) },
                 onLongClick = onVideoLongClick?.let { handler -> { handler(path) } },
             )
