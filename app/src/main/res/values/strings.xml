@@ -47,8 +47,8 @@
     <string name="pref_appearance_tab_home_title">Home / Files</string>
     <!-- Summary of the bottom navigation tab option that shows local folders and the file explorer; shown in settings. -->
     <string name="pref_appearance_tab_home_summary">Show local folders &amp; file explorer</string>
-    <!-- Name of the RexShorts bottom navigation tab option for the short vertical video feed. -->
-    <string name="pref_appearance_tab_shorts_title">RexShorts</string>
+    <!-- Name of the KinoShorts bottom navigation tab option for the short vertical video feed. -->
+    <string name="pref_appearance_tab_shorts_title">KinoShorts</string>
     <!-- Summary of the bottom navigation tab option that enables the short vertical video feed. -->
     <string name="pref_appearance_tab_shorts_summary">Toggle high-tempo vertical video feeds</string>
     <!-- Name of the tab option that combines recently played videos and playlists; the quoted name is the tab's label. -->
@@ -968,17 +968,10 @@
     <string name="pref_about_donate_upi_id" translatable="false">aadiinarvekar@upi</string>
 
     <!-- Section heading for Telegram community links on the About screen. -->
-    <string name="pref_about_telegram_title">Community</string>
     <!-- Title of the card that opens the app's Telegram announcement channel. -->
-    <string name="pref_about_telegram_channel">GitHub Repository</string>
     <!-- Description under the Telegram channel card inviting users to follow it for updates. -->
-    <string name="pref_about_telegram_channel_summary">Source code, releases and updates</string>
     <!-- Title of the card that opens the app's Telegram chat group. -->
-    <string name="pref_about_telegram_group">GitHub Issues</string>
     <!-- Description under the Telegram group card inviting users to chat with the community. -->
-    <string name="pref_about_telegram_group_summary">Report bugs and request features</string>
-    <string name="pref_about_telegram_url" translatable="false">https://github.com/Hoorzod/Kino-Player</string>
-    <string name="pref_about_telegram_chat_url" translatable="false">https://github.com/Hoorzod/Kino-Player/issues</string>
 
     <!-- Row label for choosing an external subtitle file to add to playback. -->
     <string name="player_sheets_add_ext_sub">Add external subtitles</string>
@@ -1969,8 +1962,8 @@
     <!-- YouTube playlist import -->
     <!-- Title of the card and dialog for importing a YouTube playlist. -->
     <string name="import_youtube_playlist">Import YouTube Playlist</string>
-    <!-- Subtitle explaining that YouTube playlist import uses the REX Ytdlp companion add-on. -->
-    <string name="import_youtube_playlist_desc">Import a YouTube playlist via REX Ytdlp</string>
+    <!-- Subtitle explaining that YouTube playlist import uses the Kino Ytdlp companion add-on. -->
+    <string name="import_youtube_playlist_desc">Import a YouTube playlist via Kino Ytdlp</string>
     <string name="youtube_playlist">YouTube Playlist</string>
     <!-- Placeholder in the YouTube playlist URL field: accepts a playlist URL containing playlist?list= or the URL of any video in the playlist; keep playlist?list= unchanged. -->
     <string name="youtube_playlist_url_hint">playlist?list=… or any video from it</string>
@@ -1994,10 +1987,10 @@
     <string name="failed_sync_youtube_playlist">Failed to sync playlist</string>
     <!-- Spoken content description for the refresh button that syncs a web playlist. -->
     <string name="sync_playlist">Sync playlist</string>
-    <!-- Warning shown in the YouTube import dialog when the REX Ytdlp companion add-on is not installed. -->
-    <string name="install_ytdlp_hint">REX Ytdlp companion is required to play and import YouTube content</string>
-    <!-- Button label that opens the REX Ytdlp settings screen. -->
-    <string name="open_ytdlp_settings">Open REX Ytdlp settings</string>
+    <!-- Warning shown in the YouTube import dialog when the Kino Ytdlp companion add-on is not installed. -->
+    <string name="install_ytdlp_hint">Kino Ytdlp companion is required to play and import YouTube content</string>
+    <!-- Button label that opens the Kino Ytdlp settings screen. -->
+    <string name="open_ytdlp_settings">Open Kino Ytdlp settings</string>
     <!-- Summary shown under Resolution Preference when Custom Format Selector overrides it. -->
     <string name="ytdl_resolution_overridden_by_custom">Overridden by Custom Format Selector</string>
     <!-- Summary shown under Resolution Preference or Custom Format Selector when ytdl-format or format in mpv.conf overrides it. -->
@@ -2062,19 +2055,13 @@
     <string name="pref_pins_isolate_summary">Keep a separate set of pinned folders and files for the tree view and the folder view. When off, both views share the same pins.</string>
     <!-- Spoken content description for a drag handle used to reorder items in lists and layout editors. -->
     <string name="drag_to_reorder">Drag to reorder</string>
-    <string name="community_links">Community Links</string>
     <!-- Title of the dialog offering community social links. -->
-    <string name="community_hub">Community Hub</string>
     <!-- Subtitle in the community dialog header inviting users to connect on social media. -->
     <string name="connect_social_media">Find Kino Player on GitHub</string>
     <!-- Button in the first-time community dialog confirming the user has already joined these channels, dismissing the prompt. -->
-    <string name="community_already_joined">Already joined</string>
     <!-- Button in the follow-up community dialog that permanently hides the prompt. -->
-    <string name="community_never_show_again">Never show again</string>
     <!-- Button that dismisses the community dialog without taking further action. -->
-    <string name="community_not_now">Not now</string>
     <!-- Hint in the community dialog noting the same links are available under Preferences then About; the arrow separates two menu names. -->
-    <string name="community_already_joined_message">You can also find these community links in Preferences → About.</string>
 
     <!-- Sort Dialog Strings -->
     <!-- Title of the dialog for sorting and changing view options in browser lists; the ampersand means 'and'. -->
@@ -2090,18 +2077,18 @@
     <string name="pref_category_file_management">File Management</string>
     <!-- Section header in Preferences grouping media-related settings. -->
     <string name="pref_category_media_settings">Media Settings</string>
-    <!-- Section header in Preferences for the RexShorts short-form video feature. -->
-    <string name="pref_category_rexshorts">RexShorts</string>
-    <!-- Title of the RexShorts settings entry and screen; RexShorts is the feature name. -->
-    <string name="pref_category_rexshorts_settings">RexShorts Settings</string>
-    <!-- Description under the RexShorts settings entry summarizing what can be configured there. -->
+    <!-- Section header in Preferences for the KinoShorts short-form video feature. -->
+    <string name="pref_category_rexshorts">KinoShorts</string>
+    <!-- Title of the KinoShorts settings entry and screen; KinoShorts is the feature name. -->
+    <string name="pref_category_rexshorts_settings">KinoShorts Settings</string>
+    <!-- Description under the KinoShorts settings entry summarizing what can be configured there. -->
     <string name="pref_category_rexshorts_settings_desc">Manage enable/disable, shuffle, and blocked content</string>
     <!-- Section header in Preferences grouping advanced and about settings; the ampersand means 'and'. -->
     <string name="pref_category_advanced_about">Advanced &amp; About</string>
 
     <!-- Shorts preference screen -->
-    <!-- Switch title that enables the RexShorts feature. -->
-    <string name="pref_enable_rexshorts">Enable RexShorts</string>
+    <!-- Switch title that enables the KinoShorts feature. -->
+    <string name="pref_enable_rexshorts">Enable KinoShorts</string>
     <!-- Summary under that switch: shows the Shorts tab in the bottom navigation bar. -->
     <string name="pref_enable_rexshorts_summary">Show the Shorts tab in the bottom navigation bar</string>
     <!-- Switch title that automatically advances to the next short when the current one ends. -->
@@ -2112,7 +2099,7 @@
     <string name="pref_enable_glass_shorts_controls">Glass shorts controls</string>
     <!-- Summary under that switch describing the glass-morphism style applied to action buttons. -->
     <string name="pref_enable_glass_shorts_controls_summary">Apply glass-morphism style to shorts action buttons</string>
-    <!-- Section header in RexShorts settings for options controlling which videos appear in the shorts feed. -->
+    <!-- Section header in KinoShorts settings for options controlling which videos appear in the shorts feed. -->
     <string name="pref_category_discovery">Discovery</string>
     <!-- Switch title to include horizontal (landscape) videos in the shorts feed when they are short enough. -->
     <string name="pref_include_short_horizontal_videos">Include Short Normal Videos</string>
@@ -2133,7 +2120,7 @@
     <string name="pref_sourced_folders_count">Sourced from %1$d folder(s)</string>
     <!-- Summary listing selected source folders: %1$s is a comma-separated list of folder names (e.g. Movies, Downloads). -->
     <string name="pref_sourced_folders_list">Sourced from: %1$s</string>
-    <!-- Section header in RexShorts settings for managing blocked shorts. -->
+    <!-- Section header in KinoShorts settings for managing blocked shorts. -->
     <string name="pref_category_content_management">Content Management</string>
     <!-- Title of the settings row and screen for managing blocked shorts videos. -->
     <string name="pref_blocked_videos">Blocked Videos</string>
@@ -2348,7 +2335,7 @@
     <string name="video_quality_auto">Auto</string>
     <string name="video_quality_not_available">No stream qualities available for this media</string>
     <!-- Message shown in the quality panel when the companion app is outdated and stream qualities are unavailable. -->
-    <string name="video_quality_addon_outdated">Update REX Ytdlp companion app to enable quality switching</string>
+    <string name="video_quality_addon_outdated">Update Kino Ytdlp companion app to enable quality switching</string>
     <!-- Button that saves the selected quality as the default; %1$s is the quality name, for example 1080p. -->
     <string name="video_quality_set_as_default">Make \"%1$s\" Default</string>
     <!-- Toast confirming the default quality was saved; %1$s is the quality name, for example 1080p. -->
