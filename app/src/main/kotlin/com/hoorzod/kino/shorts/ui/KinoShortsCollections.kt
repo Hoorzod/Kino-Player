@@ -320,6 +320,8 @@ private fun KinoCollectionDetail(
     val items by remember(collection.id) { repository.collectionItems(collection.id) }
         .collectAsState(initial = emptyList())
     var removeTarget by remember { mutableStateOf<String?>(null) }
+    var selectedPaths by remember { mutableStateOf<Set<String>>(emptySet()) }
+    BackHandler(enabled = selectedPaths.isNotEmpty()) { selectedPaths = emptySet() }
 
     Column(modifier = Modifier.fillMaxSize()) {
         Row(
@@ -335,7 +337,9 @@ private fun KinoCollectionDetail(
                     tint = Color.White,
                 )
             }
-            Column {
+            if (selectedPaths.isNotEmpty()) {
+                Text("${selectedPaths.size} selected", color = Color.White, modifier = Modifier.weight(1f))
+            } else Column {
                 Text(
                     text = collection.name,
                     color = Color.White,
@@ -361,11 +365,34 @@ private fun KinoCollectionDetail(
             )
         } else {
             val paths = items.map { it.path }
-            KinoVideoGrid(
-                paths = paths,
-                onVideoClick = { path -> onVideoClick(path, paths) },
-                onVideoLongClick = { path -> removeTarget = path },
-            )
+            Column(modifier = Modifier.fillMaxSize()) {
+                if (selectedPaths.isNotEmpty()) {
+                    KinoFileSelectionActions(
+                        selectedPaths = selectedPaths,
+                        allPaths = paths,
+                        repository = repository,
+                        onSelectionChange = { selectedPaths = it },
+                        onRefresh = { },
+                    )
+                    TextButton(
+                        onClick = {
+                            scope.launch {
+                                selectedPaths.forEach { repository.removeFromCollection(collection.id, it) }
+                                selectedPaths = emptySet()
+                            }
+                        },
+                    ) { Text("Remove from collection") }
+                }
+                KinoVideoGrid(
+                    paths = paths,
+                    onVideoClick = { path ->
+                        if (selectedPaths.isNotEmpty()) selectedPaths =
+                            if (path in selectedPaths) selectedPaths - path else selectedPaths + path
+                        else onVideoClick(path, paths)
+                    },
+                    onVideoLongClick = { path -> selectedPaths = selectedPaths + path },
+                )
+            }
         }
     }
 
