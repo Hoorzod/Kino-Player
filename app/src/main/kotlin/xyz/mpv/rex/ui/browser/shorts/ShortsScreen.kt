@@ -594,6 +594,8 @@ private fun FinishedPageItem(
     onRestart: () -> Unit,
     onReshuffle: () -> Unit
 ) {
+    val browserPreferences = koinInject<BrowserPreferences>()
+    val enableGlass by browserPreferences.enableGlassShortsControls.collectAsState()
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -1874,9 +1876,6 @@ private fun ActionButton(
     showLabel: Boolean = true,
     onClick: () -> Unit
 ) {
-    val browserPreferences = koinInject<BrowserPreferences>()
-    val enableGlass by browserPreferences.enableGlassShortsControls.collectAsState()
-
     val interactionSource = remember { MutableInteractionSource() }
     val scale by RexPress.pressScale(interactionSource, RexPress.SCALE_SMALL_TARGET)
 
