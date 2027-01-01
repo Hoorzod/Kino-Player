@@ -20,6 +20,9 @@ interface ShortsMediaDao {
     @Query("SELECT * FROM shorts_media")
     fun observeAllShortsMedia(): Flow<List<ShortsMediaEntity>>
 
+    @Query("UPDATE shorts_media SET path = :newPath WHERE path = :oldPath")
+    suspend fun updatePath(oldPath: String, newPath: String): Int
+
     @Query("DELETE FROM shorts_media WHERE path = :path")
     suspend fun deleteByPath(path: String)
 
