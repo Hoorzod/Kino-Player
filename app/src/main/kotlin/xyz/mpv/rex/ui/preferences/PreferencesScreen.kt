@@ -264,7 +264,7 @@ object PreferencesScreen : Screen {
                   icon = Icons.Outlined.CloudDownload,
                   palette = SettingsPalettes.Amber,
                   title = { Text("yt-dlp") },
-                  description = { Text("Manage REX Ytdlp & extractor preferences") },
+                  description = { Text("Manage Kino Ytdlp & extractor preferences") },
                   showChevron = true,
                   onClick = { backstack.add(YtdlSettingsScreen) }
                 )
