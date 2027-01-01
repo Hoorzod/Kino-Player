@@ -78,6 +78,11 @@ internal fun KinoShortsHome(
                 .padding(start = 16.dp, end = 8.dp, top = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            if (selectedPaths.isNotEmpty()) {
+                Text(selectedPaths.size.toString() + " selected", color = Color.White, modifier = Modifier.weight(1f))
+                TextButton(onClick = { selectedPaths = orderedVideos.map { it.path }.toSet() }) { Text("Select all") }
+                TextButton(onClick = { selectedPaths = emptySet() }) { Text("Close") }
+            } else {
             Text(
                 text = "Shorts",
                 color = Color.White,
@@ -105,6 +110,7 @@ internal fun KinoShortsHome(
             IconButton(onClick = { viewModel.refresh() }) {
                 Icon(Icons.Filled.Refresh, contentDescription = "Refresh", tint = Color.White)
             }
+            }
         }
 
 
@@ -128,7 +134,12 @@ internal fun KinoShortsHome(
                             path = video.path,
                             durationLabel = video.durationFormatted,
                             watchedNow = video.path == lastWatchedPath,
-                            onClick = { onVideoClick(video.path) },
+                            onClick = {
+                                if (selectedPaths.isNotEmpty()) {
+                                    selectedPaths = if (video.path in selectedPaths) selectedPaths - video.path else selectedPaths + video.path
+                                } else onVideoClick(video.path)
+                            },
+                            onLongClick = { selectedPaths = selectedPaths + video.path },
                         )
                     }
                     if (isLoading) {
