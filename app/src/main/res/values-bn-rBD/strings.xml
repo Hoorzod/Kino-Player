@@ -800,7 +800,7 @@
     <string name="pref_category_playback_controls">প্লেব্যাক এবং নিয়ন্ত্রণ</string>
     <string name="pref_category_file_management">ফাইল ম্যানেজমেন্ট</string>
     <string name="pref_category_media_settings">মিডিয়া সেটিংস</string>
-    <string name="pref_category_rexshorts">রেক্সশর্টস</string>
+    <string name="pref_category_rexshorts">কিনোশর্টস</string>
     <string name="pref_category_rexshorts_settings">KinoShorts সেটিংস</string>
     <string name="pref_category_rexshorts_settings_desc">সক্ষম/অক্ষম, শাফেল, এবং অবরুদ্ধ সামগ্রী পরিচালনা করুন</string>
     <string name="pref_category_advanced_about">অ্যাডভান্সড এবং সম্পর্কে</string>
