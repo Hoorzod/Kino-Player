@@ -25,6 +25,7 @@ import androidx.compose.material.icons.filled.Sort
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.IconButton
@@ -69,6 +70,7 @@ internal fun KinoShortsHome(
     val columns by viewModel.gridColumns.collectAsState()
     var sortMenuOpen by remember { mutableStateOf(false) }
     var selectedPaths by remember { mutableStateOf<Set<String>>(emptySet()) }
+    var confirmDelete by remember { mutableStateOf(false) }
     BackHandler(enabled = selectedPaths.isNotEmpty()) { selectedPaths = emptySet() }
 
     Column(modifier = modifier.fillMaxSize()) {
@@ -81,6 +83,7 @@ internal fun KinoShortsHome(
             if (selectedPaths.isNotEmpty()) {
                 Text(selectedPaths.size.toString() + " selected", color = Color.White, modifier = Modifier.weight(1f))
                 TextButton(onClick = { selectedPaths = orderedVideos.map { it.path }.toSet() }) { Text("Select all") }
+                TextButton(onClick = { confirmDelete = true }) { Text("Delete") }
                 TextButton(onClick = { selectedPaths = emptySet() }) { Text("Close") }
             } else {
             Text(
