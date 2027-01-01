@@ -169,6 +169,7 @@ internal fun KinoShortsFolders(
                         path = video.path,
                         durationLabel = video.durationFormatted,
                         watchedNow = false,
+                        selected = video.path in selectedPaths,
                         onClick = {
                             if (selectedPaths.isNotEmpty()) selectedPaths =
                                 if (video.path in selectedPaths) selectedPaths - video.path else selectedPaths + video.path
