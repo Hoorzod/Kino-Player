@@ -1,5 +1,6 @@
 package com.hoorzod.kino.shorts.ui
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -8,7 +9,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.CircularProgressIndicator
@@ -18,6 +21,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -29,9 +33,8 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 
 /**
- * Shorts Home landing: folder selection (persisted to the existing
- * `shortsSourceFolders` pref, empty = all) above a 3-column grid of the
- * discovered shorts. Tapping a video opens the player at that video.
+ * Shorts Home landing: a 3-column grid of discovered shorts, with a
+ * shortcut to the last played video. Tapping a video opens the player at that video.
  */
 @Composable
 internal fun KinoShortsHome(
@@ -78,7 +81,7 @@ internal fun KinoShortsHome(
                 videos.isEmpty() -> KinoEmptyState(
                     title = "No shorts found",
                     subtitle = "No vertical videos in the selected folders. " +
-                        "Pick more folders above, or check media permissions.",
+                        "Choose folders from the Folders tab, or check media permissions.",
                 )
                 else -> LazyVerticalGrid(
                     columns = GridCells.Fixed(3),
