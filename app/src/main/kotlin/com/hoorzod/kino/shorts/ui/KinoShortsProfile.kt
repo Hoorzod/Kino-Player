@@ -1,5 +1,6 @@
 package com.hoorzod.kino.shorts.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -51,6 +52,8 @@ internal fun KinoShortsProfile(
     modifier: Modifier = Modifier,
 ) {
     var selectedTab by rememberSaveable { mutableStateOf(KinoProfileTab.Liked) }
+    var selectedPaths by rememberSaveable { mutableStateOf<Set<String>>(emptySet()) }
+    BackHandler(enabled = selectedPaths.isNotEmpty()) { selectedPaths = emptySet() }
 
     Column(modifier = modifier.fillMaxSize()) {
         Text(
@@ -64,7 +67,7 @@ internal fun KinoShortsProfile(
                 KinoProfileTabItem(
                     tab = tab,
                     selected = tab == selectedTab,
-                    onClick = { selectedTab = tab },
+                    onClick = { selectedTab = tab; selectedPaths = emptySet() },
                     modifier = Modifier.weight(1f),
                 )
             }
@@ -78,10 +81,24 @@ internal fun KinoShortsProfile(
                     )
                 } else {
                     val paths = likedPaths.sorted()
-                    KinoVideoGrid(
-                        paths = paths,
-                        onVideoClick = { path -> onVideoClick(path, paths) },
-                    )
+                    Column(modifier = Modifier.fillMaxSize()) {
+                        if (selectedPaths.isNotEmpty()) KinoFileSelectionActions(
+                            selectedPaths = selectedPaths,
+                            allPaths = paths,
+                            repository = repository,
+                            onSelectionChange = { selectedPaths = it },
+                            onRefresh = { },
+                        )
+                        KinoVideoGrid(
+                            paths = paths,
+                            onVideoClick = { path ->
+                                if (selectedPaths.isNotEmpty()) selectedPaths =
+                                    if (path in selectedPaths) selectedPaths - path else selectedPaths + path
+                                else onVideoClick(path, paths)
+                            },
+                            onVideoLongClick = { selectedPaths = selectedPaths + it },
+                        )
+                    }
                 }
 
                 KinoProfileTab.Disliked -> if (dislikedPaths.isEmpty()) {
@@ -91,10 +108,24 @@ internal fun KinoShortsProfile(
                     )
                 } else {
                     val paths = dislikedPaths.sorted()
-                    KinoVideoGrid(
-                        paths = paths,
-                        onVideoClick = { path -> onVideoClick(path, paths) },
-                    )
+                    Column(modifier = Modifier.fillMaxSize()) {
+                        if (selectedPaths.isNotEmpty()) KinoFileSelectionActions(
+                            selectedPaths = selectedPaths,
+                            allPaths = paths,
+                            repository = repository,
+                            onSelectionChange = { selectedPaths = it },
+                            onRefresh = { },
+                        )
+                        KinoVideoGrid(
+                            paths = paths,
+                            onVideoClick = { path ->
+                                if (selectedPaths.isNotEmpty()) selectedPaths =
+                                    if (path in selectedPaths) selectedPaths - path else selectedPaths + path
+                                else onVideoClick(path, paths)
+                            },
+                            onVideoLongClick = { selectedPaths = selectedPaths + it },
+                        )
+                    }
                 }
 
                 KinoProfileTab.Collections -> KinoCollectionsContent(
