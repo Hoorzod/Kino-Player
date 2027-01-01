@@ -234,14 +234,8 @@ class ShortsViewModel(
     /** Blocked-only feed; inherently a full scan, so it stays a single pass. */
     private suspend fun loadBlockedShorts(): List<Video> {
         val blockedInDb = shortsMediaDao.getAllShortsMedia().filter { it.isBlocked }
-        val configuredFoldersSet = browserPreferences.shortsSourceFolders.get()
         val flatFolders = xyz.mpv.rex.utils.storage.CoreMediaScanner.getFlatMediaFolders(getApplication())
-        val filteredFolders = if (configuredFoldersSet.isNotEmpty()) {
-            flatFolders.filter { it.path in configuredFoldersSet }
-        } else {
-            flatFolders
-        }
-        val allVideos = filteredFolders.flatMap { folder ->
+        val allVideos = flatFolders.flatMap { folder ->
             xyz.mpv.rex.utils.storage.VideoScanUtils.getVideosInFolder(getApplication(), folder.path)
         }.filter { !it.isAudio }
 

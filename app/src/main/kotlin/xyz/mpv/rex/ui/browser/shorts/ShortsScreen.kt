@@ -227,7 +227,7 @@ data class ShortsScreen(
                 CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
             } else if (shorts.isEmpty()) {
                 Text(
-                    text = if (blockedOnly) stringResource(R.string.shorts_no_blocked_videos_found) else stringResource(R.string.shorts_no_vertical_videos_found),
+                    text = if (blockedOnly) stringResource(R.string.shorts_no_blocked_videos_found) else "No videos found",
                     color = Color.White,
                     modifier = Modifier.align(Alignment.Center)
                 )
