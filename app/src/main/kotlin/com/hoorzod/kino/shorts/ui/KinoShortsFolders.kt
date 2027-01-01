@@ -53,17 +53,6 @@ internal fun KinoShortsFolders(
             modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (currentFolder != null) {
-                IconButton(onClick = { sortMenuOpen = true }) { Icon(Icons.Filled.Sort, contentDescription = "Sort", tint = Color.White) }
-                DropdownMenu(expanded = sortMenuOpen, onDismissRequest = { sortMenuOpen = false }) {
-                    listOf("name_asc" to "Name ↑", "name_desc" to "Name ↓", "date_asc" to "Date ↑", "date_desc" to "Date ↓", "size_asc" to "Size ↑", "size_desc" to "Size ↓", "duration_asc" to "Duration ↑", "duration_desc" to "Duration ↓").forEach { (value, label) ->
-                        DropdownMenuItem(text = { Text(label) }, onClick = { viewModel.setSortMode(value); sortMenuOpen = false })
-                    }
-                }
-                TextButton(onClick = { viewModel.setGridColumns(if (columns == 1) 3 else columns - 1) }) { Text("−") }
-                TextButton(onClick = { viewModel.setGridColumns(if (columns == 1) 3 else (columns + 1).coerceAtMost(5)) }) { Text("+") }
-                TextButton(onClick = { viewModel.closeFolder() }) { Text("Back") }
-            }
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     currentFolder?.name ?: "Folders",
@@ -75,6 +64,17 @@ internal fun KinoShortsFolders(
                     color = Color.White.copy(alpha = 0.6f),
                     style = MaterialTheme.typography.bodySmall,
                 )
+            }
+            if (currentFolder != null) {
+                IconButton(onClick = { sortMenuOpen = true }) { Icon(Icons.Filled.Sort, contentDescription = "Sort", tint = Color.White) }
+                DropdownMenu(expanded = sortMenuOpen, onDismissRequest = { sortMenuOpen = false }) {
+                    listOf("name_asc" to "Name ↑", "name_desc" to "Name ↓", "date_asc" to "Date ↑", "date_desc" to "Date ↓", "size_asc" to "Size ↑", "size_desc" to "Size ↓", "duration_asc" to "Duration ↑", "duration_desc" to "Duration ↓").forEach { (value, label) ->
+                        DropdownMenuItem(text = { Text(label) }, onClick = { viewModel.setSortMode(value); sortMenuOpen = false })
+                    }
+                }
+                TextButton(onClick = { viewModel.setGridColumns(if (columns == 1) 3 else columns - 1) }) { Text("−") }
+                TextButton(onClick = { viewModel.setGridColumns(if (columns == 1) 3 else (columns + 1).coerceAtMost(5)) }) { Text("+") }
+                TextButton(onClick = { viewModel.closeFolder() }) { Text("Back") }
             }
         }
 
