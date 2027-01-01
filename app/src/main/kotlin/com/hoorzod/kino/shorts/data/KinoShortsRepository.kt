@@ -81,6 +81,30 @@ class KinoShortsRepository(
       newDisliked
     }
 
+
+  /**
+   * Keeps every Shorts reference in sync after a successful filesystem rename or move.
+   * The file operation must complete before this method is called.
+   */
+  suspend fun updateVideoPath(oldPath: String, newPath: String) {
+    if (oldPath == newPath) return
+    database.withTransaction {
+      shortsMediaDao.getShortsMediaByPath(oldPath)?.let { row ->
+        shortsMediaDao.deleteByPath(oldPath)
+        shortsMediaDao.upsert(row.copy(path = newPath))
+      }
+      collectionDao.updateItemPath(oldPath, newPath)
+    }
+  }
+
+  /** Removes all Shorts-only metadata and collection references for a deleted file. */
+  suspend fun removeVideoPath(path: String) {
+    database.withTransaction {
+      collectionDao.deleteItemsByPath(path)
+      shortsMediaDao.deleteByPath(path)
+    }
+  }
+
   /** Creates an empty collection and returns its id. Name is trimmed. */
   suspend fun createCollection(name: String): Long {
     val now = System.currentTimeMillis()
