@@ -57,8 +57,8 @@ import xyz.mpv.rex.ui.icons.RexIcon
  * Collections grid + detail, shared by the Collection tab and the Profile
  * Collections tab. Tiles follow the TikTok reference: cover thumbnail,
  * name and video count underneath, "New collection" tile first.
- * Long-press a tile for rename/delete; long-press a video inside a
- * collection to remove it.
+ * Long-press enters multi-select; selected collections can be renamed,
+ * exported or deleted, and selected videos can be managed in bulk.
  */
 @Composable
 internal fun KinoCollectionsContent(
@@ -141,8 +141,10 @@ internal fun KinoCollectionsContent(
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
-                    item(key = "__create__") {
-                        KinoCreateCollectionTile(onClick = { showCreateDialog = true })
+                    if (selectedCollectionIds.isEmpty()) {
+                        item(key = "__create__") {
+                            KinoCreateCollectionTile(onClick = { showCreateDialog = true })
+                        }
                     }
                     items(collections, key = { it.id }) { collection ->
                         KinoCollectionTile(
