@@ -57,13 +57,7 @@ object ShortsDiscoveryOps {
         metadataCache: VideoMetadataCacheRepository,
         browserPreferences: BrowserPreferences,
     ): Flow<Video> = channelFlow {
-        val configuredFoldersSet = browserPreferences.shortsSourceFolders.get()
         val flatFolders = CoreMediaScanner.getFlatMediaFolders(context)
-        val filteredFolders = if (configuredFoldersSet.isNotEmpty()) {
-            flatFolders.filter { it.path in configuredFoldersSet }
-        } else {
-            flatFolders
-        }
         val blocked = shortsMediaDao.getAllShortsMedia()
             .filter { it.isBlocked }
             .map { it.path }
@@ -71,7 +65,7 @@ object ShortsDiscoveryOps {
 
         // Shorts now includes every video, regardless of aspect ratio or duration.
         // Emit the MediaStore row immediately to keep cold-start latency low.
-        for (folder in filteredFolders) {
+        for (folder in flatFolders) {
             for (video in VideoScanUtils.getVideosInFolder(context, folder.path)) {
                 if (!video.isAudio && video.path !in blocked) {
                     trySend(video)
