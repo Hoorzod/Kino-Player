@@ -1,5 +1,7 @@
 package com.hoorzod.kino.shorts.ui
 
+import android.content.Intent
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -36,6 +38,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
@@ -44,6 +47,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.hoorzod.kino.shorts.data.KinoCollection
 import com.hoorzod.kino.shorts.data.KinoShortsRepository
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import xyz.mpv.rex.ui.icons.MaterialSymbolIcon
 import xyz.mpv.rex.ui.icons.RexIcon
@@ -63,6 +67,7 @@ internal fun KinoCollectionsContent(
     modifier: Modifier = Modifier,
 ) {
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
     var openCollectionId by rememberSaveable { mutableStateOf<Long?>(null) }
     var showCreateDialog by remember { mutableStateOf(false) }
     var renameTarget by remember { mutableStateOf<KinoCollection?>(null) }
@@ -103,6 +108,29 @@ internal fun KinoCollectionsContent(
                             onClick = { openCollectionId = collection.id },
                             onRename = { renameTarget = collection },
                             onDelete = { deleteTarget = collection },
+                            onExport = {
+                                scope.launch {
+                                    val items = repository.collectionItems(collection.id).first()
+                                    val text = buildString {
+                                        appendLine(collection.name)
+                                        appendLine("${items.size} videos")
+                                        appendLine()
+                                        items.forEach { item ->
+                                            appendLine(item.path.substringAfterLast('/'))
+                                            appendLine(item.path)
+                                            appendLine()
+                                        }
+                                    }
+                                    val send = Intent(Intent.ACTION_SEND).apply {
+                                        type = "text/plain"
+                                        putExtra(Intent.EXTRA_SUBJECT, collection.name)
+                                        putExtra(Intent.EXTRA_TEXT, text)
+                                    }
+                                    context.startActivity(
+                                        Intent.createChooser(send, "Export collection")
+                                    )
+                                }
+                            },
                         )
                     }
                 }
@@ -163,6 +191,7 @@ private fun KinoCollectionTile(
     onClick: () -> Unit,
     onRename: () -> Unit,
     onDelete: () -> Unit,
+    onExport: () -> Unit,
 ) {
     var menuExpanded by remember(collection.id) { mutableStateOf(false) }
     Column {
@@ -209,6 +238,13 @@ private fun KinoCollectionTile(
                     onClick = {
                         menuExpanded = false
                         onRename()
+                    },
+                )
+                DropdownMenuItem(
+                    text = { Text("Export") },
+                    onClick = {
+                        menuExpanded = false
+                        onExport()
                     },
                 )
                 DropdownMenuItem(
