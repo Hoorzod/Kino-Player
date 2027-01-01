@@ -13,7 +13,7 @@
     <string name="pref_appearance_category_bottom_nav">تبويبات شريط التنقل السفلي</string>
     <string name="pref_appearance_tab_home_title">الرئيسية / الملفات</string>
     <string name="pref_appearance_tab_home_summary">عرض المجلدات المحلية ومستعرض الملفات</string>
-    <string name="pref_appearance_tab_shorts_title">RexShorts</string>
+    <string name="pref_appearance_tab_shorts_title">KinoShorts</string>
     <string name="pref_appearance_tab_shorts_summary">تفعيل/تعطيل محتوى الفيديوهات العمودية السريعة</string>
     <string name="pref_appearance_tab_recents_title">المشغَّل مؤخراً</string>
     <string name="pref_appearance_tab_recents_summary">استئناف جلسات الفيديو السابقة بسرعة</string>
@@ -333,11 +333,6 @@
     <string name="pref_about_donate_paypal_summary">ادعم المطوِّر على باي بال</string>
     <string name="pref_about_donate_upi">UPI</string>
 
-    <string name="pref_about_telegram_title">تيليغرام</string>
-    <string name="pref_about_telegram_channel">قناة تيليغرام</string>
-    <string name="pref_about_telegram_channel_summary">انضم إلى قناتنا للتحديثات والأخبار</string>
-    <string name="pref_about_telegram_group">مجموعة دردشة تيليغرام</string>
-    <string name="pref_about_telegram_group_summary">ناقش وتحدث مع المجتمع</string>
 
     <string name="player_sheets_add_ext_sub">إضافة ترجمات خارجية</string>
     <string name="player_sheets_add_ext_audio">إضافة مسارات صوتية خارجية</string>
@@ -774,8 +769,6 @@
     <string name="folders_count">المجلدات (%1$d)</string>
     <string name="media_count">الوسائط (%1$d)</string>
     <string name="drag_to_reorder">اسحب لإعادة الترتيب</string>
-    <string name="community_links">روابط المجتمع</string>
-    <string name="community_hub">مركز المجتمع</string>
     <string name="connect_social_media">تواصل معنا على وسائل التواصل الاجتماعي</string>
     <string name="sort_and_view_options">خيارات الفرز والعرض</string>
     <string name="view_options">خيارات العرض</string>
@@ -783,11 +776,11 @@
     <string name="pref_category_playback_controls">التشغيل والتحكم</string>
     <string name="pref_category_file_management">إدارة الملفات</string>
     <string name="pref_category_media_settings">إعدادات الوسائط</string>
-    <string name="pref_category_rexshorts">RexShorts</string>
-    <string name="pref_category_rexshorts_settings">إعدادات RexShorts</string>
+    <string name="pref_category_rexshorts">KinoShorts</string>
+    <string name="pref_category_rexshorts_settings">إعدادات KinoShorts</string>
     <string name="pref_category_rexshorts_settings_desc">إدارة التفعيل والتعطيل والتشغيل العشوائي والمحتوى المحجوب</string>
     <string name="pref_category_advanced_about">المتقدمة وحول التطبيق</string>
-    <string name="pref_enable_rexshorts">تفعيل RexShorts</string>
+    <string name="pref_enable_rexshorts">تفعيل KinoShorts</string>
     <string name="pref_enable_rexshorts_summary">إظهار تبويب المقاطع القصيرة في شريط التنقل السفلي</string>
     <string name="pref_auto_swipe_shorts">التمرير التلقائي للمقطع القصير التالي</string>
     <string name="pref_auto_swipe_shorts_summary">التمرير تلقائياً إلى المقطع القصير التالي عند انتهاء المقطع الحالي</string>
@@ -1287,9 +1280,6 @@
     <string name="pref_player_remember_long_press_speed_title">تذكر السرعة المعدلة</string>
     <string name="pref_player_remember_long_press_speed_summary">اختر كيفية إعادة استخدام السرعة المعدلة للضغطات المطولة اللاحقة</string>
     <string name="pref_subtitles_force_ltr_summary">فرض الاتجاه من اليسار إلى اليمين للترجمات</string>
-    <string name="community_already_joined">انضممت بالفعل</string>
-    <string name="community_not_now">‫ليس الآن‬</string>
-    <string name="community_already_joined_message">يمكنك أيضًا العثور على روابط المجتمع هذه في التفضيلات → حول.</string>
     <string name="generic_off">إيقاف</string>
     <string name="system_default">الإعدادات الافتراضية للنظام</string>
     <string name="pref_appearance_language_summary">تغيير لغة عرض التطبيق</string>
@@ -1305,7 +1295,6 @@
     <string name="player_resume_prompt_title">استئناف التشغيل؟</string>
     <string name="player_resume_prompt_message_with_duration">لقد شاهدت سابقًا ما يصل إلى %1$s من %2$s.</string>
     <string name="pref_subtitles_force_ltr_title">فرض اتجاه من اليسار إلى اليمين</string>
-    <string name="community_never_show_again">لا تظهر مرة أخرى</string>
     <string name="pref_appearance_language_title">لغة التطبيق</string>
     <string name="storage_access_granted_desc">مُنح الإذن. Kino Player جاهز لاكتشاف وتشغيل وسائطك.</string>
     <string name="welcome_skip_permission">المتابعة دون الوصول إلى التخزين</string>
@@ -1412,7 +1401,7 @@
     <string name="video_quality">جودة الفيديو</string>
     <string name="video_quality_auto">تلقائي</string>
     <string name="video_quality_not_available">لا توجد جودات بث متاحة لهذه الوسائط</string>
-    <string name="video_quality_addon_outdated">​حدّث التطبيق المساعد REX Ytdlp لتمكين تبديل الجودة</string>
+    <string name="video_quality_addon_outdated">​حدّث التطبيق المساعد Kino Ytdlp لتمكين تبديل الجودة</string>
     <string name="video_quality_set_as_default">اجعل \"%1$s\" افتراضيًا</string>
     <string name="video_quality_default_saved">ضُبطت الجودة افتراضيًا على %1$s</string>
     <string name="pref_appearance_tab_you_title">تبويبك</string>
