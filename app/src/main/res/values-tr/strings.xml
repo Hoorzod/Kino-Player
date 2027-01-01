@@ -15,7 +15,7 @@
     <string name="pref_appearance_category_bottom_nav">Alt Gezinme Sekmeleri</string>
     <string name="pref_appearance_tab_home_title">Ana Sayfa / Dosyalar</string>
     <string name="pref_appearance_tab_home_summary">Yerel klasörleri ve dosya gezginini göster</string>
-    <string name="pref_appearance_tab_shorts_title">RexShorts</string>
+    <string name="pref_appearance_tab_shorts_title">KinoShorts</string>
     <string name="pref_appearance_tab_shorts_summary">Hızlı tempolu dikey video akışlarını aç/kapat</string>
     <string name="pref_appearance_tab_recents_title">Son Oynatılanlar</string>
     <string name="pref_appearance_tab_recents_summary">Önceki video oturumlarına hızlıca devam et</string>
@@ -384,11 +384,6 @@
     <string name="pref_about_donate_paypal_summary">Geliştiriciyi PayPal üzerinden destekle</string>
     <string name="pref_about_donate_upi">UPI</string>
 
-    <string name="pref_about_telegram_title">Telegram</string>
-    <string name="pref_about_telegram_channel">Telegram Kanalı</string>
-    <string name="pref_about_telegram_channel_summary">Güncellemeler ve haberler için kanalımıza katıl</string>
-    <string name="pref_about_telegram_group">Telegram Sohbet Grubu</string>
-    <string name="pref_about_telegram_group_summary">Toplulukla tartış ve sohbet et</string>
 
     <string name="player_sheets_add_ext_sub">Harici altyazı ekle</string>
     <string name="player_sheets_add_ext_audio">Harici ses parçası ekle</string>
@@ -921,13 +916,7 @@
     <string name="folders_count">Klasörler (%1$d)</string>
     <string name="media_count">Medya (%1$d)</string>
     <string name="drag_to_reorder">Yeniden sıralamak için sürükle</string>
-    <string name="community_links">Topluluk Bağlantıları</string>
-    <string name="community_hub">Topluluk Merkezi</string>
     <string name="connect_social_media">Sosyal medyada bizimle bağlantı kur</string>
-    <string name="community_already_joined">Zaten katıldın</string>
-    <string name="community_never_show_again">Bir daha gösterme</string>
-    <string name="community_not_now">Şimdi değil</string>
-    <string name="community_already_joined_message">Bu topluluk bağlantılarını Tercihler → Hakkında bölümünde de bulabilirsin.</string>
 
     <!-- Sort Dialog Strings -->
     <string name="sort_and_view_options">Sıralama ve Görünüm Seçenekleri</string>
@@ -938,13 +927,13 @@
     <string name="pref_category_playback_controls">Oynatma ve Kontroller</string>
     <string name="pref_category_file_management">Dosya Yönetimi</string>
     <string name="pref_category_media_settings">Medya Ayarları</string>
-    <string name="pref_category_rexshorts">RexShorts</string>
-    <string name="pref_category_rexshorts_settings">RexShorts Ayarları</string>
+    <string name="pref_category_rexshorts">KinoShorts</string>
+    <string name="pref_category_rexshorts_settings">KinoShorts Ayarları</string>
     <string name="pref_category_rexshorts_settings_desc">Etkinleştirme/devre dışı bırakma, karıştırma ve engellenen içeriği yönet</string>
     <string name="pref_category_advanced_about">Gelişmiş ve Hakkında</string>
 
     <!-- Shorts preference screen -->
-    <string name="pref_enable_rexshorts">RexShorts\'u Etkinleştir</string>
+    <string name="pref_enable_rexshorts">KinoShorts\'u Etkinleştir</string>
     <string name="pref_enable_rexshorts_summary">Alt gezinme çubuğunda Shorts sekmesini göster</string>
     <string name="pref_auto_swipe_shorts">Sıradaki Short\'a Otomatik Geç</string>
     <string name="pref_auto_swipe_shorts_summary">Geçerli short bittiğinde otomatik olarak sıradakine geç</string>
