@@ -464,6 +464,7 @@ private fun KinoCollectionDetail(
                         else onVideoClick(path, paths)
                     },
                     onVideoLongClick = { path -> selectedPaths = selectedPaths + path },
+                    selectedPaths = selectedPaths,
                 )
             }
         }
