@@ -14,7 +14,7 @@
     <string name="pref_appearance_category_bottom_nav">Pestañas de navegación inferior</string>
     <string name="pref_appearance_tab_home_title">Inicio / Archivos</string>
     <string name="pref_appearance_tab_home_summary">Mostrar carpetas locales y el explorador de archivos</string>
-    <string name="pref_appearance_tab_shorts_title">RexShorts</string>
+    <string name="pref_appearance_tab_shorts_title">KinoShorts</string>
     <string name="pref_appearance_tab_shorts_summary">Alternar fuentes de video vertical de ritmo rápido</string>
     <string name="pref_appearance_tab_recents_title">Reproducidos recientemente</string>
     <string name="pref_appearance_tab_recents_summary">Reanudar rápidamente sesiones de video anteriores</string>
@@ -331,11 +331,6 @@
     <string name="pref_about_donate_paypal_summary">Apoyar al desarrollador en PayPal</string>
     <string name="pref_about_donate_upi">UPI</string>
 
-    <string name="pref_about_telegram_title">Telegram</string>
-    <string name="pref_about_telegram_channel">Canal de Telegram</string>
-    <string name="pref_about_telegram_channel_summary">Únete a nuestro canal para estar al tanto de actualizaciones y novedades</string>
-    <string name="pref_about_telegram_group">Grupo de chat de Telegram</string>
-    <string name="pref_about_telegram_group_summary">Interactúa y conversa con la comunidad</string>
 
     <string name="player_sheets_add_ext_sub">Añadir subtítulos externos</string>
     <string name="player_sheets_add_ext_audio">Añadir pistas de audio externas</string>
@@ -789,8 +784,6 @@
     <string name="folders_count">Carpetas (%1$d)</string>
     <string name="media_count">Multimedia (%1$d)</string>
     <string name="drag_to_reorder">Arrastra para reordenar</string>
-    <string name="community_links">Enlaces de la comunidad</string>
-    <string name="community_hub">Centro de comunidad</string>
     <string name="connect_social_media">Conéctate con nosotros en las redes sociales</string>
     <string name="sort_and_view_options">Opciones de clasificación y visualización</string>
     <string name="view_options">Ver opciones</string>
@@ -798,11 +791,11 @@
     <string name="pref_category_file_management">Gestión de archivos</string>
     <string name="pref_category_playback_controls">Reproducción y controles</string>
     <string name="pref_category_media_settings">Configuración de medios</string>
-    <string name="pref_category_rexshorts">RexShorts</string>
-    <string name="pref_category_rexshorts_settings">Ajustes de RexShorts</string>
+    <string name="pref_category_rexshorts">KinoShorts</string>
+    <string name="pref_category_rexshorts_settings">Ajustes de KinoShorts</string>
     <string name="pref_category_rexshorts_settings_desc">Administrar contenido activado/desactivado, aleatorio y bloqueado</string>
     <string name="pref_category_advanced_about">Avanzado y Acerca de</string>
-    <string name="pref_enable_rexshorts">Habilitar RexShorts</string>
+    <string name="pref_enable_rexshorts">Habilitar KinoShorts</string>
     <string name="pref_enable_rexshorts_summary">Mostrar la pestaña Shorts en la barra de navegación inferior</string>
     <string name="pref_auto_swipe_shorts">Deslizar automáticamente al siguiente short</string>
     <string name="pref_auto_swipe_shorts_summary">Pase automáticamente al siguiente short cuando finalice el actual</string>
@@ -1246,15 +1239,11 @@
     <string name="pref_rescan_started_toast">Se inició el nuevo escaneo de la biblioteca multimedia</string>
     <string name="pref_cache_cleared_toast">Caché de metadatos borrada</string>
     <string name="media_info_folder_path">Ruta de la carpeta</string>
-    <string name="community_already_joined">Ya me uní</string>
-    <string name="community_never_show_again">Nunca volver a mostrar</string>
-    <string name="community_not_now">Ahora no</string>
-    <string name="community_already_joined_message">También puedes encontrar estos enlaces a la comunidad en Preferencias → Acerca de.</string>
     <string name="btn_label_quality">Calidad de video</string>
     <string name="video_quality">Calidad de video</string>
     <string name="video_quality_auto">Automático</string>
     <string name="video_quality_not_available">No hay calidades de transmisión disponibles para este contenido multimedia</string>
-    <string name="video_quality_addon_outdated">Actualiza la aplicación complementaria REX Ytdlp para habilitar el cambio de calidad</string>
+    <string name="video_quality_addon_outdated">Actualiza la aplicación complementaria Kino Ytdlp para habilitar el cambio de calidad</string>
     <string name="video_quality_set_as_default">Establecer \"%1$s\" como predeterminado</string>
     <string name="video_quality_default_saved">Calidad predeterminada establecida en %1$s</string>
     <string name="clip_export_title">Exportar clip</string>
