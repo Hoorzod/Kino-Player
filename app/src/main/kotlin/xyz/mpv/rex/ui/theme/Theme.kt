@@ -535,6 +535,7 @@ fun MpvexPlayerTheme(content: @Composable () -> Unit) {
         useDarkTheme = useDarkTheme,
         isAmoled = isAmoled,
         context = context,
+        customThemeColors = customThemeColors,
     )
 
     // Provide theme transition state first, OUTSIDE MaterialTheme
