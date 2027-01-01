@@ -16,6 +16,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -35,6 +37,9 @@ internal fun KinoShortsFolders(
     val currentFolder by viewModel.currentFolder.collectAsState()
     val folderVideos by viewModel.folderVideos.collectAsState()
     val isLoading by viewModel.isFolderLoading.collectAsState()
+    val columns by viewModel.gridColumns.collectAsState()
+    val sortedFolderVideos = viewModel.sortedVideos(folderVideos)
+    var sortMenuOpen by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
 
     BackHandler(enabled = currentFolder != null) { viewModel.closeFolder() }
 
@@ -44,6 +49,14 @@ internal fun KinoShortsFolders(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (currentFolder != null) {
+                TextButton(onClick = { sortMenuOpen = true }) { Text("Sort") }
+                DropdownMenu(expanded = sortMenuOpen, onDismissRequest = { sortMenuOpen = false }) {
+                    listOf("name_asc" to "Name ↑", "name_desc" to "Name ↓", "date_asc" to "Date ↑", "date_desc" to "Date ↓", "size_asc" to "Size ↑", "size_desc" to "Size ↓", "duration_asc" to "Duration ↑", "duration_desc" to "Duration ↓").forEach { (value, label) ->
+                        DropdownMenuItem(text = { Text(label) }, onClick = { viewModel.setSortMode(value); sortMenuOpen = false })
+                    }
+                }
+                TextButton(onClick = { viewModel.setGridColumns(if (columns == 1) 3 else columns - 1) }) { Text("−") }
+                TextButton(onClick = { viewModel.setGridColumns(if (columns == 1) 3 else (columns + 1).coerceAtMost(5)) }) { Text("+") }
                 TextButton(onClick = { viewModel.closeFolder() }) { Text("Back") }
             }
             Column(modifier = Modifier.weight(1f)) {
@@ -94,13 +107,13 @@ internal fun KinoShortsFolders(
             KinoEmptyState("No videos found", "This folder does not contain playable videos.")
         } else {
             LazyVerticalGrid(
-                columns = GridCells.Fixed(3),
+                columns = GridCells.Fixed(columns),
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(2.dp),
                 horizontalArrangement = Arrangement.spacedBy(2.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
-                items(folderVideos, key = { it.path }) { video ->
+                items(sortedFolderVideos, key = { it.path }) { video ->
                     KinoVideoTile(
                         path = video.path,
                         durationLabel = video.durationFormatted,

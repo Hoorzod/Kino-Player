@@ -51,6 +51,35 @@ class KinoShortsViewModel(application: Application) :
     private val _isFolderLoading = MutableStateFlow(false)
     val isFolderLoading: StateFlow<Boolean> = _isFolderLoading.asStateFlow()
 
+    private val uiPrefs = application.getSharedPreferences("kino_shorts_view", android.content.Context.MODE_PRIVATE)
+    private val _sortMode = MutableStateFlow(uiPrefs.getString("sort_mode", "date_desc") ?: "date_desc")
+    val sortMode: StateFlow<String> = _sortMode.asStateFlow()
+    private val _gridColumns = MutableStateFlow(uiPrefs.getInt("grid_columns", 3).coerceIn(1, 5))
+    val gridColumns: StateFlow<Int> = _gridColumns.asStateFlow()
+
+    fun setSortMode(mode: String) {
+        if (mode !in setOf("name_asc", "name_desc", "date_asc", "date_desc", "size_asc", "size_desc", "duration_asc", "duration_desc")) return
+        _sortMode.value = mode
+        uiPrefs.edit().putString("sort_mode", mode).apply()
+    }
+
+    fun setGridColumns(columns: Int) {
+        val value = columns.coerceIn(1, 5)
+        _gridColumns.value = value
+        uiPrefs.edit().putInt("grid_columns", value).apply()
+    }
+
+    fun sortedVideos(source: List<Video>): List<Video> {
+        val descending = _sortMode.value.endsWith("_desc")
+        val comparator = when (_sortMode.value.substringBeforeLast("_")) {
+            "name" -> compareBy<Video> { it.displayName.lowercase() }
+            "size" -> compareBy<Video> { java.io.File(it.path).length() }
+            "duration" -> compareBy<Video> { it.duration }
+            else -> compareBy<Video> { it.dateModified }
+        }
+        return if (descending) source.sortedWith(comparator.reversed()) else source.sortedWith(comparator)
+    }
+
     private val _videos = MutableStateFlow<List<Video>>(emptyList())
     val videos: StateFlow<List<Video>> = _videos.asStateFlow()
 

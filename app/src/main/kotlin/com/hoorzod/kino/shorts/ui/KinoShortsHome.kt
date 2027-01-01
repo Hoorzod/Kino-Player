@@ -22,6 +22,8 @@ import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.IconButton
 import androidx.compose.material.icons.filled.Menu
 import xyz.mpv.rex.ui.browser.MainScreen
@@ -51,6 +53,9 @@ internal fun KinoShortsHome(
     val gridState = rememberLazyGridState()
     val scope = rememberCoroutineScope()
     val watchedIndex = videos.indexOfFirst { it.path == lastWatchedPath }
+    val sortedVideos = viewModel.sortedVideos(videos)
+    val columns by viewModel.gridColumns.collectAsState()
+    var sortMenuOpen by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
 
     Column(modifier = modifier.fillMaxSize()) {
         Row(
@@ -75,6 +80,14 @@ internal fun KinoShortsHome(
                     modifier = Modifier.size(18.dp),
                 )
             }
+            TextButton(onClick = { sortMenuOpen = true }) { Text("Sort") }
+            DropdownMenu(expanded = sortMenuOpen, onDismissRequest = { sortMenuOpen = false }) {
+                listOf("name_asc" to "Name ↑", "name_desc" to "Name ↓", "date_asc" to "Date ↑", "date_desc" to "Date ↓", "size_asc" to "Size ↑", "size_desc" to "Size ↓", "duration_asc" to "Duration ↑", "duration_desc" to "Duration ↓").forEach { (value, label) ->
+                    DropdownMenuItem(text = { Text(label) }, onClick = { viewModel.setSortMode(value); sortMenuOpen = false })
+                }
+            }
+            TextButton(onClick = { viewModel.setGridColumns(if (columns == 1) 3 else columns - 1) }) { Text("−") }
+            TextButton(onClick = { viewModel.setGridColumns(if (columns == 1) 3 else (columns + 1).coerceAtMost(5)) }) { Text("+") }
             TextButton(onClick = { viewModel.refresh() }) {
                 Text("Refresh")
             }
@@ -89,14 +102,14 @@ internal fun KinoShortsHome(
                     subtitle = "No videos found. Check media permissions or refresh the library.",
                 )
                 else -> LazyVerticalGrid(
-                    columns = GridCells.Fixed(3),
+                    columns = GridCells.Fixed(columns),
                     modifier = Modifier.fillMaxSize(),
                     state = gridState,
                     contentPadding = PaddingValues(2.dp),
                     horizontalArrangement = Arrangement.spacedBy(2.dp),
                     verticalArrangement = Arrangement.spacedBy(2.dp),
                 ) {
-                    items(videos, key = { it.path }) { video ->
+                    items(sortedVideos, key = { it.path }) { video ->
                         KinoVideoTile(
                             path = video.path,
                             durationLabel = video.durationFormatted,
