@@ -1,6 +1,5 @@
 package com.hoorzod.kino.shorts.ui
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -10,24 +9,24 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.lazy.items as lazyRowItems
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
 
 /**
  * Shorts Home landing: folder selection (persisted to the existing
@@ -40,10 +39,12 @@ internal fun KinoShortsHome(
     onVideoClick: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val folders by viewModel.folders.collectAsState()
     val videos by viewModel.videos.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
-    val selectedFolders by viewModel.selectedFolders.collectAsState()
+    val lastWatchedPath by viewModel.lastWatchedPath.collectAsState()
+    val gridState = rememberLazyGridState()
+    val scope = rememberCoroutineScope()
+    val watchedIndex = videos.indexOfFirst { it.path == lastWatchedPath }
 
     Column(modifier = modifier.fillMaxSize()) {
         Row(
@@ -70,38 +71,6 @@ internal fun KinoShortsHome(
             }
         }
 
-        if (folders.isNotEmpty()) {
-            Text(
-                text = if (selectedFolders.isEmpty()) {
-                    "Folders · all included"
-                } else {
-                    "Folders · ${selectedFolders.size} selected"
-                },
-                color = Color.White.copy(alpha = 0.7f),
-                style = MaterialTheme.typography.labelLarge,
-                modifier = Modifier.padding(start = 16.dp, top = 4.dp, bottom = 6.dp),
-            )
-            LazyRow(
-                contentPadding = PaddingValues(horizontal = 12.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                item(key = "__all__") {
-                    KinoFolderChip(
-                        label = "All folders",
-                        selected = selectedFolders.isEmpty(),
-                        onClick = { viewModel.selectAllFolders() },
-                    )
-                }
-                lazyRowItems(folders, key = { it.path }) { folder ->
-                    KinoFolderChip(
-                        label = "${folder.name} · ${folder.videoCount}",
-                        selected = viewModel.isFolderIncluded(folder, selectedFolders),
-                        onClick = { viewModel.toggleFolder(folder) },
-                    )
-                }
-            }
-        }
 
         Box(modifier = Modifier.fillMaxSize()) {
             when {
@@ -114,6 +83,7 @@ internal fun KinoShortsHome(
                 else -> LazyVerticalGrid(
                     columns = GridCells.Fixed(3),
                     modifier = Modifier.fillMaxSize(),
+                    state = gridState,
                     contentPadding = PaddingValues(2.dp),
                     horizontalArrangement = Arrangement.spacedBy(2.dp),
                     verticalArrangement = Arrangement.spacedBy(2.dp),
@@ -122,6 +92,7 @@ internal fun KinoShortsHome(
                         KinoVideoTile(
                             path = video.path,
                             durationLabel = video.durationFormatted,
+                            watchedNow = video.path == lastWatchedPath,
                             onClick = { onVideoClick(video.path) },
                         )
                     }
@@ -141,29 +112,15 @@ internal fun KinoShortsHome(
                     }
                 }
             }
+            if (watchedIndex >= 0) {
+                FloatingActionButton(
+                    onClick = { scope.launch { gridState.animateScrollToItem(watchedIndex) } },
+                    modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
+                ) {
+                    Icon(Icons.Filled.Visibility, contentDescription = "Watched Now")
+                }
+            }
         }
     }
 }
 
-@Composable
-private fun KinoFolderChip(
-    label: String,
-    selected: Boolean,
-    onClick: () -> Unit,
-) {
-    FilterChip(
-        selected = selected,
-        onClick = onClick,
-        label = {
-            Text(text = label, style = MaterialTheme.typography.labelMedium)
-        },
-        colors = FilterChipDefaults.filterChipColors(
-            selectedContainerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.18f),
-            selectedLabelColor = MaterialTheme.colorScheme.primary,
-            containerColor = Color.White.copy(alpha = 0.08f),
-            labelColor = Color.White.copy(alpha = 0.75f),
-        ),
-        border = null,
-        leadingIcon = null,
-    )
-}
