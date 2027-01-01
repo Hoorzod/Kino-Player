@@ -13,7 +13,7 @@
     <string name="pref_appearance_category_bottom_nav">زبانه های ناوبری پایین</string>
     <string name="pref_appearance_tab_home_title">صفحه اصلی / فایل ها</string>
     <string name="pref_appearance_tab_home_summary">نمایش پوشه‌های محلی و فایل اکسپلورر</string>
-    <string name="pref_appearance_tab_shorts_title">رکس شورتس</string>
+    <string name="pref_appearance_tab_shorts_title">کینو شورتس</string>
     <string name="pref_appearance_tab_shorts_summary">فیدهای ویدیویی عمودی با سرعت بالا را تغییر دهید</string>
     <string name="pref_appearance_tab_recents_title">اخیرا پخش‌شده</string>
     <string name="pref_appearance_tab_recents_summary">به سرعت جلسات ویدیویی قبلی را از سر بگیرید</string>
