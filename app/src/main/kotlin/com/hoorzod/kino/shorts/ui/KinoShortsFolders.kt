@@ -44,6 +44,7 @@ internal fun KinoShortsFolders(
     val isLoading by viewModel.isFolderLoading.collectAsState()
     val columns by viewModel.gridColumns.collectAsState()
     val orderedFolderVideos = viewModel.sortVideosForDisplay(folderVideos)
+    val duplicateFolderNames = folders.groupingBy { it.name.lowercase() }.eachCount().filterValues { it > 1 }.keys
     var sortMenuOpen by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
 
     BackHandler(enabled = currentFolder != null) { viewModel.closeFolder() }
@@ -100,6 +101,14 @@ internal fun KinoShortsFolders(
                                     color = Color.White.copy(alpha = 0.55f),
                                     style = MaterialTheme.typography.bodySmall,
                                 )
+                                if (folder.name.lowercase() in duplicateFolderNames) {
+                                    Text(
+                                        folder.path,
+                                        color = Color.White.copy(alpha = 0.42f),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        maxLines = 1,
+                                    )
+                                }
                             }
                             Text("›", color = Color.White.copy(alpha = 0.7f), style = MaterialTheme.typography.titleLarge)
                         }
