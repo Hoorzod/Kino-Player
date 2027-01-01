@@ -70,6 +70,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Slider
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import xyz.mpv.rex.ui.theme.PRESET_THEMES
 import xyz.mpv.rex.presentation.MotionStyle
 
 @Serializable
@@ -88,6 +91,7 @@ object AppearancePreferencesScreen : Screen {
 
         val darkMode by preferences.darkMode.collectAsState()
         val appTheme by preferences.appTheme.collectAsState()
+        val themePreset by preferences.themePreset.collectAsState()
 
         // Determine if we're in dark mode for theme preview
         val isDarkMode = when (darkMode) {
@@ -476,6 +480,7 @@ object AppearancePreferencesScreen : Screen {
             var hues by remember(showThemeBuilder) {
                 mutableStateOf(if (saved.size == 4) saved else listOf(210f, 210f, 220f, 0f))
             }
+            var presetMenuOpen by remember { mutableStateOf(false) }
             fun updateHue(index: Int, value: Float) {
                 val updated = hues.toMutableList()
                 updated[index] = value
@@ -492,6 +497,25 @@ object AppearancePreferencesScreen : Screen {
                             .heightIn(max = 440.dp)
                             .verticalScroll(rememberScrollState()),
                     ) {
+                        TextButton(onClick = { presetMenuOpen = true }) {
+                            Text("Base preset: $themePreset")
+                        }
+                        DropdownMenu(
+                            expanded = presetMenuOpen,
+                            onDismissRequest = { presetMenuOpen = false },
+                        ) {
+                            PRESET_THEMES.forEach { preset ->
+                                DropdownMenuItem(
+                                    text = { Text(preset.name) },
+                                    onClick = {
+                                        preferences.themePreset.set(preset.name)
+                                        preferences.customThemeColors.set("")
+                                        hues = listOf(210f, 210f, 220f, 0f)
+                                        presetMenuOpen = false
+                                    },
+                                )
+                            }
+                        }
                         Text("Live preview", style = MaterialTheme.typography.labelLarge)
                         Row(
                             modifier = Modifier
