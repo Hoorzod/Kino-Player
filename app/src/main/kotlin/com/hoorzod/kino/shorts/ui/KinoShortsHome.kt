@@ -19,6 +19,8 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Sort
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -81,7 +83,7 @@ internal fun KinoShortsHome(
                     modifier = Modifier.size(18.dp),
                 )
             }
-            TextButton(onClick = { sortMenuOpen = true }) { Text("Sort") }
+            IconButton(onClick = { sortMenuOpen = true }) { Icon(Icons.Filled.Sort, contentDescription = "Sort", tint = Color.White) }
             DropdownMenu(expanded = sortMenuOpen, onDismissRequest = { sortMenuOpen = false }) {
                 listOf("name_asc" to "Name ↑", "name_desc" to "Name ↓", "date_asc" to "Date ↑", "date_desc" to "Date ↓", "size_asc" to "Size ↑", "size_desc" to "Size ↓", "duration_asc" to "Duration ↑", "duration_desc" to "Duration ↓").forEach { (value, label) ->
                     DropdownMenuItem(text = { Text(label) }, onClick = { viewModel.setSortMode(value); sortMenuOpen = false })
@@ -89,8 +91,8 @@ internal fun KinoShortsHome(
             }
             TextButton(onClick = { viewModel.setGridColumns(if (columns == 1) 3 else columns - 1) }) { Text("−") }
             TextButton(onClick = { viewModel.setGridColumns(if (columns == 1) 3 else (columns + 1).coerceAtMost(5)) }) { Text("+") }
-            TextButton(onClick = { viewModel.refresh() }) {
-                Text("Refresh")
+            IconButton(onClick = { viewModel.refresh() }) {
+                Icon(Icons.Filled.Refresh, contentDescription = "Refresh", tint = Color.White)
             }
         }
 
