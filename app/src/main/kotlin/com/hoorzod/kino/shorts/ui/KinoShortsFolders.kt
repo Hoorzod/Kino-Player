@@ -1,6 +1,8 @@
 package com.hoorzod.kino.shorts.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -16,6 +18,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Sort
 import androidx.compose.material3.Icon
@@ -32,6 +35,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import org.koin.compose.koinInject
 import com.hoorzod.kino.shorts.data.KinoShortsRepository
+import java.io.File
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 
 /** Browse folders and open their videos. */
 @Composable
@@ -50,16 +58,28 @@ internal fun KinoShortsFolders(
     val duplicateFolderNames = folders.groupingBy { it.name.lowercase() }.eachCount().filterValues { it > 1 }.keys
     var sortMenuOpen by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
     var selectedPaths by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<Set<String>>(emptySet()) }
+    var selectedFolderPaths by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<Set<String>>(emptySet()) }
+    var renameFolderPath by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<String?>(null) }
+    var deleteFoldersConfirm by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
     BackHandler(enabled = selectedPaths.isNotEmpty()) { selectedPaths = emptySet() }
 
-    BackHandler(enabled = currentFolder != null && selectedPaths.isEmpty()) { viewModel.closeFolder() }
+    BackHandler(enabled = selectedPaths.isNotEmpty()) { selectedPaths = emptySet() }
+    BackHandler(enabled = selectedFolderPaths.isNotEmpty()) { selectedFolderPaths = emptySet() }
+    BackHandler(enabled = currentFolder != null && selectedPaths.isEmpty() && selectedFolderPaths.isEmpty()) { viewModel.closeFolder() }
 
     Column(modifier = modifier.fillMaxSize()) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (selectedPaths.isNotEmpty()) {
+            if (currentFolder == null && selectedFolderPaths.isNotEmpty()) {
+                Text(selectedFolderPaths.size.toString() + " folders selected", color = Color.White, modifier = Modifier.weight(1f))
+                TextButton(onClick = { selectedFolderPaths = folders.map { it.path }.toSet() }) { Text("All") }
+                TextButton(enabled = selectedFolderPaths.size == 1, onClick = { renameFolderPath = selectedFolderPaths.singleOrNull() }) { Text("Rename") }
+                TextButton(onClick = { deleteFoldersConfirm = true }) { Text("Delete") }
+                TextButton(onClick = { selectedFolderPaths = emptySet() }) { Text("Close") }
+            } else if (selectedPaths.isNotEmpty()) {
                 KinoFileSelectionActions(
                     selectedPaths = selectedPaths,
                     allPaths = orderedFolderVideos.map { it.path },
@@ -103,7 +123,14 @@ internal fun KinoShortsFolders(
                     items(folders, key = { it.path }) { folder ->
                         Row(
                             modifier = Modifier.fillMaxWidth()
-                                .clickable { viewModel.openFolder(folder) }
+                                .combinedClickable(
+                                    onClick = {
+                                        if (selectedFolderPaths.isNotEmpty()) selectedFolderPaths =
+                                            if (folder.path in selectedFolderPaths) selectedFolderPaths - folder.path else selectedFolderPaths + folder.path
+                                        else viewModel.openFolder(folder)
+                                    },
+                                    onLongClick = { selectedFolderPaths = selectedFolderPaths + folder.path },
+                                )
                                 .padding(horizontal = 16.dp, vertical = 12.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
@@ -123,7 +150,7 @@ internal fun KinoShortsFolders(
                                     )
                                 }
                             }
-                            Text("›", color = Color.White.copy(alpha = 0.7f), style = MaterialTheme.typography.titleLarge)
+                            Text(if (folder.path in selectedFolderPaths) "✓" else "›", color = if (folder.path in selectedFolderPaths) MaterialTheme.colorScheme.primary else Color.White.copy(alpha = 0.7f), style = MaterialTheme.typography.titleLarge)
                         }
                     }
                 }
@@ -156,4 +183,43 @@ internal fun KinoShortsFolders(
             }
         }
     }
+    renameFolderPath?.let { path ->
+        KinoNameDialog(
+            title = "Rename folder",
+            confirmLabel = "Rename",
+            initialName = File(path).name,
+            onDismiss = { renameFolderPath = null },
+            onConfirm = { name ->
+                renameFolderPath = null
+                scope.launch {
+                    withContext(Dispatchers.IO) {
+                        val source = File(path)
+                        val target = File(source.parentFile, name.trim())
+                        if (name.isNotBlank() && !target.exists()) source.renameTo(target)
+                    }
+                    selectedFolderPaths = emptySet()
+                    viewModel.refresh()
+                }
+            },
+        )
+    }
+    if (deleteFoldersConfirm) {
+        KinoConfirmDialog(
+            title = "Delete selected empty folders?",
+            message = "Only empty folders can be deleted. Files inside folders will not be removed.",
+            confirmLabel = "Delete",
+            onDismiss = { deleteFoldersConfirm = false },
+            onConfirm = {
+                deleteFoldersConfirm = false
+                scope.launch {
+                    withContext(Dispatchers.IO) {
+                        selectedFolderPaths.forEach { File(it).delete() }
+                    }
+                    selectedFolderPaths = emptySet()
+                    viewModel.refresh()
+                }
+            },
+        )
+    }
+
 }
