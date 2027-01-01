@@ -111,6 +111,7 @@ class KinoShortsViewModel(application: Application) :
     fun refresh() {
         loadFolders()
         loadVideos()
+        _currentFolder.value?.let { openFolder(it) }
     }
 
     private fun loadFolders() {
