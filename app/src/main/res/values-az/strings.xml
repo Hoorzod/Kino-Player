@@ -15,7 +15,7 @@
     <string name="pref_appearance_category_bottom_nav">Aşağı naviqasiya vərəqləri</string>
     <string name="pref_appearance_tab_home_title">Əsas səhifə / fayllar</string>
     <string name="pref_appearance_tab_home_summary">Lokal qovluqları və fayl bələdçisini göstər</string>
-    <string name="pref_appearance_tab_shorts_title">RexShorts</string>
+    <string name="pref_appearance_tab_shorts_title">KinoShorts</string>
     <string name="pref_appearance_tab_shorts_summary">Sürətli şaquli video lentlərini aktivləşdir və ya söndür</string>
     <string name="pref_appearance_tab_recents_title">Son oynadılanlar</string>
     <string name="pref_appearance_tab_recents_summary">Əvvəlki videolara baxmağa qaldığın yerdən tez davam et</string>
@@ -383,11 +383,6 @@
     <string name="pref_about_donate_paypal_summary">PayPal vasitəsilə tərtibatçıya dəstək ol</string>
     <string name="pref_about_donate_upi">UPI</string>
 
-    <string name="pref_about_telegram_title">Telegram</string>
-    <string name="pref_about_telegram_channel">Telegram kanalı</string>
-    <string name="pref_about_telegram_channel_summary">Yeniləmələr və xəbərlər üçün kanalımıza qoşul</string>
-    <string name="pref_about_telegram_group">Telegram söhbət qrupu</string>
-    <string name="pref_about_telegram_group_summary">İcma ilə müzakirə et və söhbətləş</string>
 
     <string name="player_sheets_add_ext_sub">Xarici altyazılar əlavə et</string>
     <string name="player_sheets_add_ext_audio">Xarici səs cığırları əlavə et</string>
@@ -920,13 +915,7 @@
     <string name="folders_count">Qovluqlar (%1$d)</string>
     <string name="media_count">Media (%1$d)</string>
     <string name="drag_to_reorder">Sıranı dəyişmək üçün sürüklə</string>
-    <string name="community_links">İcma keçidləri</string>
-    <string name="community_hub">İcma mərkəzi</string>
     <string name="connect_social_media">Sosial mediada bizimlə əlaqə saxla</string>
-    <string name="community_already_joined">Artıq qoşulmuşam</string>
-    <string name="community_never_show_again">Bir daha göstərmə</string>
-    <string name="community_not_now">İndi yox</string>
-    <string name="community_already_joined_message">Bu icma keçidlərini Tərcihlər → Haqqında bölməsində də tapa bilərsiniz.</string>
 
     <!-- Sort Dialog Strings -->
     <string name="sort_and_view_options">Sıralama və görünüş seçimləri</string>
@@ -937,13 +926,13 @@
     <string name="pref_category_playback_controls">Oynatma və idarəetmə</string>
     <string name="pref_category_file_management">Fayl idarəetməsi</string>
     <string name="pref_category_media_settings">Media parametrləri</string>
-    <string name="pref_category_rexshorts">RexShorts</string>
-    <string name="pref_category_rexshorts_settings">RexShorts parametrləri</string>
+    <string name="pref_category_rexshorts">KinoShorts</string>
+    <string name="pref_category_rexshorts_settings">KinoShorts parametrləri</string>
     <string name="pref_category_rexshorts_settings_desc">Aktivləşdirməni, söndürməni, qarışdırmanı və bloklanmış məzmunu idarə et</string>
     <string name="pref_category_advanced_about">Əlavə parametrlər və haqqında</string>
 
     <!-- Shorts preference screen -->
-    <string name="pref_enable_rexshorts">RexShorts funksiyasını aktivləşdir</string>
+    <string name="pref_enable_rexshorts">KinoShorts funksiyasını aktivləşdir</string>
     <string name="pref_enable_rexshorts_summary">Aşağı naviqasiya panelində qısa videolar vərəqini göstər</string>
     <string name="pref_auto_swipe_shorts">Növbəti qısa videoya avtomatik keçid</string>
     <string name="pref_auto_swipe_shorts_summary">Cari qısa video bitdikdə növbətisinə avtomatik sürüşdür</string>
